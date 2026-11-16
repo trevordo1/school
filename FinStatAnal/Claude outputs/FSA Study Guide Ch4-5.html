@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSA Study Guide — Ch 4 & Ch 5 (slides 1–27) · Quiz Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F3;--ink:#1C1C2E;--muted:#5d6072;--accent:#1B6CA8;--accent10:rgba(27,108,168,.10);--cue:#EEF2F7;--warn:#B5651D;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',sans-serif;line-height:1.6;font-size:16px}
+h1,h2,h3,h4{font-family:'Lora',serif;line-height:1.25}
+nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.navin{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;overflow-x:auto;scrollbar-width:thin}
+.brand{font-family:'Lora',serif;font-weight:700;color:var(--accent);white-space:nowrap;margin-right:6px}
+.chgroup{display:flex;gap:4px;align-items:center;padding-left:8px;border-left:1px solid #ddd}
+.chlabel{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;margin-right:2px}
+.tab{border:1px solid transparent;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:all .2s ease}
+.tab:hover{background:var(--cue)}
+.tab.active{background:var(--accent);color:#fff}
+main{max-width:960px;margin:0 auto;padding:22px 16px 80px}
+.section{display:none;animation:fade .2s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.section h2{margin:.15em 0 .6em;font-size:1.75rem}
+.block-title{font-family:'Lora',serif;font-weight:700;font-size:1.05rem;margin:0 0 8px;color:var(--accent)}
+.outline{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 18px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.outline ul{list-style:none;margin:0;padding-left:20px;border-left:1px dashed #c9d3df}
+.outline>ul{padding-left:0;border-left:none}
+.outline li{margin:3px 0}
+.node{cursor:pointer;user-select:none;display:inline-flex;gap:6px;align-items:baseline;padding:1px 4px;border-radius:4px;transition:background .2s ease}
+.node:hover{background:var(--cue)}
+.caret{display:inline-block;width:12px;font-size:10px;color:var(--accent);transition:transform .2s ease}
+.open>.node>.caret{transform:rotate(90deg)}
+.leaf>.node{cursor:default}
+.leaf>.node>.caret{visibility:hidden}
+li:not(.open)>ul{display:none}
+.lvl0>.node{font-weight:700}
+.cornell{display:grid;grid-template-columns:30% 70%;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.cues{background:var(--cue);padding:16px;border-right:2px solid var(--accent)}
+.cues ol{margin:0;padding-left:20px}
+.cues li{margin-bottom:12px;font-weight:600;font-size:14.5px;color:#2c3550}
+.notes{padding:16px 22px}
+.notes h4{margin:18px 0 6px;font-size:1.02rem;color:var(--ink);border-bottom:1px solid #eee;padding-bottom:3px}
+.notes h4:first-child{margin-top:0}
+.notes ul{padding-left:20px;margin:6px 0}
+.notes li{margin:4px 0}
+.notes p{margin:6px 0}
+.key-term{color:var(--accent);font-weight:700;background:linear-gradient(transparent 62%,rgba(27,108,168,.14) 62%);padding:0 1px}
+.formula{font-family:Consolas,Menlo,monospace;font-size:14px;background:#f4f6fa;border-left:3px solid var(--accent);padding:7px 11px;margin:8px 0;border-radius:0 6px 6px 0;white-space:pre-wrap}
+.tip{background:#fff7ef;border-left:3px solid var(--warn);padding:8px 12px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14.5px}
+.tip b{color:var(--warn)}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+table.t th,table.t td{border:1px solid #e0e0e0;padding:5px 8px;text-align:left;vertical-align:top}
+table.t th{background:#f4f6fa;font-weight:700}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.t tr.tot td{font-weight:700;border-top:2px solid #999}
+.summary{background:var(--accent10);border-radius:10px;padding:14px 18px;margin-top:18px;border:1px solid rgba(27,108,168,.25)}
+.summary p{margin:4px 0 0}
+.gsearch{width:100%;padding:10px 14px;border:1px solid #ccc;border-radius:8px;font:inherit;margin-bottom:14px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #ddd;border-radius:9px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .2s ease}
+.card:hover{transform:translateY(-2px)}
+.card h4{margin:0 0 4px;color:var(--accent);font-size:1rem}
+.card p{margin:0;font-size:14.5px}
+.card .src{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.letter{grid-column:1/-1;font-family:'Lora',serif;font-weight:700;font-size:1.3rem;color:var(--accent);margin-top:6px;border-bottom:1px solid #ddd}
+.progress{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:9px;background:#e7ebf1;border-radius:9px;overflow:hidden}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .2s ease}
+.qgroup h3{margin:24px 0 8px;font-size:1.15rem;color:var(--accent)}
+.q{background:#fff;border:1px solid #ddd;border-radius:9px;padding:12px 14px;margin-bottom:10px}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qhead input{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0}
+.qtype{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:9px;background:var(--cue);color:#2c3550;margin-right:6px}
+.qbtn{margin:8px 0 0 27px;background:none;border:1px solid var(--accent);color:var(--accent);font:inherit;font-size:13px;font-weight:700;padding:4px 12px;border-radius:6px;cursor:pointer;transition:all .2s ease}
+.qbtn:hover{background:var(--accent);color:#fff}
+.ans{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.ans.show{max-height:1200px}
+.ansin{margin:10px 0 0 27px;padding:10px 12px;background:var(--accent10);border-radius:7px;font-size:15px}
+.q.done{opacity:.7}
+#top{position:fixed;right:18px;bottom:18px;background:var(--accent);color:#fff;border:none;border-radius:22px;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+.intro{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:15px}
+@media(max-width:720px){
+  .cornell{grid-template-columns:1fr}
+  .cues{border-right:none;border-bottom:2px solid var(--accent)}
+  .section h2{font-size:1.4rem}
+  .notes{padding:14px}
+}
+</style>
+</head>
+<body>
+<nav><div class="navin" id="nav"><span class="brand">FMGT 3130 · Ch 4 + Ch 5 (1–27)</span></div></nav>
+<main id="main"></main>
+<button id="top" onclick="window.scrollTo({top:0})">↑ Top</button>
+
+<script>
+/* Key terms are written as [[term]] and rendered as <span class="key-term">. */
+const S = [
+/* ============================ CHAPTER 4 ============================ */
+{id:"bs-basics",ch:"Ch 4",tab:"Basics",title:"4.1 The Balance Sheet: Elements & Limits",
+outline:["The Balance Sheet",[
+  ["Also called",[["Statement of financial position",[]],["Statement of financial condition",[]]]],
+  ["Elements: A = L + E",[["Assets — resources controlled",[["From past events, future benefits expected",[]]]],["Liabilities — obligations owed",[["Future outflow of benefits expected",[]]]],["Equity — residual interest (A − L)",[]]]],
+  ["Recognition criteria",[["Future benefit probable",[]],["Cost/value reliably measurable",[]]]],
+  ["Book equity ≠ company value",[["Mixed measurement model",[]],["Values only current at period-end",[]],["Value depends on future cash flows",[]],["Reputation, management skill excluded",[]]]]
+]],
+cues:["What are the other names for the balance sheet?","What is the formal definition of an asset? A liability?","What is equity and how is it calculated?","What two tests must an item pass to be recognized?","Why doesn't book equity equal market or intrinsic value?","How do SAP (IFRS) and Apple (US GAAP) differ in titles and year-ends?"],
+notes:`
+<h4>What the balance sheet shows</h4>
+<ul>
+<li>The <b>[[balance sheet]]</b> = <b>[[statement of financial position]]</b> = <b>[[statement of financial condition]]</b>. Same report, different names.</li>
+<li>It shows a company's <b>resources</b> (assets) and <b>where the money to buy them came from</b> (liabilities/debt and equity) — at <i>one point in time</i>.</li>
+</ul>
+<div class="formula">Assets = Liabilities + Equity      (or A − L = E)</div>
+<h4>The three elements</h4>
+<ul>
+<li><b>[[Assets]] (A)</b> — what the company owns or controls. Formally: resources controlled <b>as a result of past events</b> from which <b>future economic benefits</b> are expected to flow to the entity.</li>
+<li><b>[[Liabilities]] (L)</b> — what the company owes. Formally: obligations from past events whose settlement is expected to cause a <b>future outflow of economic benefits</b>.</li>
+<li><b>[[Equity]] (E)</b> — the owners' <b>[[residual interest]]</b>: what's left of the assets after paying off liabilities. Also called <b>[[shareholders' equity]]</b> or <b>[[owners' equity]]</b>.</li>
+</ul>
+<h4>When does an item get recognized?</h4>
+<p>Only if <b>both</b> are true:</p>
+<ul><li>It is <b>probable</b> that future economic benefits will flow to or from the company, and</li>
+<li>Its cost or value can be <b>measured reliably</b>.</li></ul>
+<h4>Why book equity ≠ what the company is worth</h4>
+<ul>
+<li>It's a <b>[[mixed model]]</b> — some items at <b>[[historical cost]]</b>, others at <b>[[fair value]]</b>.</li>
+<li>Even "current" values are only current as of the period-end date.</li>
+<li>True value depends on <b>expected future cash flows</b> and market conditions.</li>
+<li><b>Reputation</b> and <b>management skill</b> aren't on the balance sheet at all.</li>
+</ul>
+<p>Measurement issues on the balance sheet are tightly linked to <b>revenue and expense recognition</b> on the income statement.</p>
+<h4>Real-world example: SAP vs Apple</h4>
+<table class="t"><tr><th></th><th>SAP Group (Germany)</th><th>Apple Inc. (U.S.)</th></tr>
+<tr><td>Standards</td><td>IFRS</td><td>US GAAP</td></tr>
+<tr><td>Title used</td><td>Statement of Financial Position</td><td>Balance Sheet</td></tr>
+<tr><td>Fiscal year-end</td><td>December 31 (= calendar year)</td><td>Last Saturday of September (53-week year about every 6 years)</td></tr></table>
+`,
+summary:"The balance sheet is a snapshot of what a company controls (assets), what it owes (liabilities), and what's left for owners (equity), always following A = L + E. Items only appear if their benefit is probable and measurable. Because of mixed measurement and missing items like reputation, book equity is not the same as the company's true value."},
+
+{id:"bs-format",ch:"Ch 4",tab:"Format",title:"4.2 Format & Current vs Non-Current Classification",
+outline:["Balance Sheet Format",[
+  ["Classified balance sheet",[["Current vs non-current split",[["Required by IFRS & US GAAP",[]]]],["IFRS: no required order",[]]]],
+  ["Current = within 1 yr or operating cycle",[["Whichever is greater",[]],["Operating cycle = CCC + payables period",[]]]],
+  ["Working capital = CA − CL",[["Too little: can't pay bills",[]],["Too much: idle funds",[]]]],
+  ["Liquidity-based presentation",[["IFRS exception when more relevant",[]],["Ordered by nearness to cash",[["Used by banks (e.g. HSBC)",[]]]]]]
+]],
+cues:["What is the one-year-or-operating-cycle rule?","How is the operating cycle defined and calculated?","What is working capital and why can too much be bad?","What makes a balance sheet 'classified'?","When can a company use a liquidity-based presentation instead?","What kind of company typically uses liquidity-based presentation?"],
+notes:`
+<h4>Current vs non-current</h4>
+<ul>
+<li>Both IFRS and US GAAP require separating <b>current</b> and <b>non-current</b> assets and liabilities.</li>
+<li><b>[[Current assets]]</b> — held mainly for trading, or expected to be sold, used up, or turned into cash within <b>one year or one operating cycle, whichever is greater</b>. Examples: cash, accounts receivable, supplies, prepaid expenses, inventories. Mostly kept for day-to-day operations.</li>
+<li><b>[[Non-current assets]]</b> — long-term (long-lived) assets.</li>
+<li><b>[[Current liabilities]]</b> — expected to be settled within one year or one operating cycle, whichever is greater (accounts payable, accruals, notes payable).</li>
+<li><b>[[Non-current liabilities]]</b> — financing provided on a long-term basis.</li>
+</ul>
+<h4>Operating cycle</h4>
+<p>The <b>[[operating cycle]]</b> is the average time between buying inventory and collecting cash from selling it.</p>
+<div class="formula">Operating cycle = Cash conversion cycle (CCC) + Average payable period</div>
+<h4>Working capital</h4>
+<div class="formula">Working capital = Current assets − Current liabilities</div>
+<ul>
+<li><b>[[Working capital]]</b> tells you whether the company can pay its bills as they come due.</li>
+<li>Enough is essential — but <b>excessive</b> working capital is wasteful; that money should be invested more productively.</li>
+</ul>
+<h4>Two presentation formats</h4>
+<ul>
+<li><b>[[Classified balance sheet]]</b> — current and non-current items shown separately. IFRS does <b>not</b> dictate the order or format of items.</li>
+<li><b>[[Liquidity-based presentation]]</b> — an IFRS exception allowed when it gives <b>more reliable and relevant</b> information. All assets and liabilities are listed broadly in order of <b>[[liquidity]]</b> ("nearness to cash"). Typical users: <b>banks</b> (example: HSBC Holdings).</li>
+</ul>
+<div class="tip"><b>Exam tip:</b> "Whichever is greater" matters — a winery or shipbuilder with a 3-year operating cycle can classify 3-year inventory as current.</div>
+`,
+summary:"Balance sheets split items into current (settled or used within one year or one operating cycle, whichever is longer) and non-current. The gap between current assets and current liabilities is working capital — you want enough, but not too much. Under IFRS, firms like banks may instead list everything in order of liquidity."},
+
+{id:"bs-current",ch:"Ch 4",tab:"Current Items",title:"4.3 Current Assets & Current Liabilities",
+outline:["Current Items",[
+  ["Current assets",[
+    ["Cash & cash equivalents",[["Original maturity ≤ 3 months",[]]]],
+    ["Marketable securities",[]],
+    ["Trade receivables (A/R)",[["At net realizable value",[]],["Allowance for doubtful accounts (contra)",[]]]],
+    ["Inventories",[["Lower of cost and NRV (IFRS)",[]],["FIFO, weighted average, specific ID only",[]]]],
+    ["Other: prepaid expenses",[]]]],
+  ["Current liabilities",[
+    ["Notes payable, bank loans, commercial paper",[]],
+    ["Current portion of long-term debt",[]],
+    ["Trade payables (A/P) — trade credit",[]],
+    ["Accrued expenses",[]],
+    ["Deferred income (unearned revenue)",[]]]]
+]],
+cues:["What qualifies as a cash equivalent?","How are trade receivables measured, and what is the allowance for doubtful accounts?","What could a big rise in A/R relative to sales signal?","How is inventory measured under IFRS? Which cost methods are allowed?","What is NRV?","Difference between accrued expenses and deferred income?","What is the current portion of long-term debt?"],
+notes:`
+<h4>Required current asset line items</h4>
+<p>Cash and cash equivalents, trade and other receivables, inventories, and short-maturity financial assets.</p>
+<h4>Cash & equivalents, marketable securities</h4>
+<ul>
+<li><b>[[Cash equivalents]]</b> — highly liquid, short-term investments so close to maturity that interest-rate changes barely affect their value. E.g. demand deposits, <b>[[Treasury bills]]</b>, <b>[[commercial paper]]</b>, <b>[[money market funds]]</b> with <b>original maturities of 3 months or less</b>.</li>
+<li><b>[[Marketable securities]]</b> — publicly traded debt or equity investments (T-bills, notes, bonds, common stocks, mutual fund shares).</li>
+</ul>
+<h4>Trade receivables</h4>
+<ul>
+<li><b>[[Trade receivables]]</b> (<b>[[accounts receivable]]</b>) — what customers owe for goods/services <i>already delivered</i>.</li>
+<li>Reported at <b>[[net realizable value]]</b> (approximately fair value, based on how much you expect to collect).</li>
+<li><b>[[Allowance for doubtful accounts]]</b> — a <b>[[contra account]]</b> estimating the receivables that won't be collected. Based on history, aging of balances, customer credit quality, and economic conditions.</li>
+<li>Write-off of a specific bad account: reduce <b>both</b> A/R and the allowance.</li>
+<li>Red flag: A/R growing faster than sales (rising <b>DSO</b>) can mean collection problems.</li>
+</ul>
+<h4>Inventories</h4>
+<ul>
+<li><b>[[Inventories]]</b> — goods to be sold: <b>[[finished goods]]</b>, or inputs like <b>[[raw materials]]</b> and <b>[[work-in-process]]</b>. (SAP has none — it sells software/services.)</li>
+<li>IFRS: measured at the <b>lower of cost and NRV</b>.</li>
+<li><b>NRV</b> = estimated selling price − estimated costs to complete − costs to make the sale.</li>
+<li>Cost = purchase costs + conversion costs + other costs to get inventory to its present location and condition.</li>
+<li>When sold, cost becomes the expense <b>[[cost of goods sold]]</b>.</li>
+<li>IFRS allows only <b>[[FIFO]]</b>, <b>[[weighted average cost]]</b>, and <b>[[specific identification]]</b> (no LIFO).</li>
+</ul><div class="tip"><b>IFRS vs GAAP:</b> "LIFO" in an answer choice = US GAAP only. IFRS bans it. See the IFRS vs US GAAP tab.</div><ul>
+</ul>
+<h4>Other current assets</h4>
+<ul><li>Small items grouped together; details in the notes. Main example: <b>[[prepaid expenses]]</b> — normal operating costs paid in advance (insurance, lease prepayments, support services, software royalties).</li></ul>
+<h4>Current liabilities</h4>
+<ul>
+<li>Financial liabilities due within one year/operating cycle (whichever is longer): bank loans, <b>[[notes payable]]</b> (owed under a formal loan agreement), commercial paper.</li>
+<li><b>[[Current portion of long-term liabilities]]</b> — the part of long-term debt due within one year.</li>
+<li><b>[[Trade payables]]</b> (<b>[[accounts payable]]</b>) — owed to vendors for purchases. This is <b>[[trade credit]]</b>. Big changes vs purchases may signal shifting supplier credit relationships.</li>
+<li><b>[[Accrued expenses]]</b> — expenses already recognized on the income statement but <b>not yet paid</b> (aka accrued liabilities, other non-financial liabilities). E.g. unpaid wages, utilities used.</li>
+<li><b>[[Deferred income]]</b> (unearned revenue) — cash received <b>before</b> delivering the goods/services. E.g. lease payments at the start of a lease, service fees paid upfront, magazine subscriptions.</li>
+</ul>
+<div class="tip"><b>Don't mix them up:</b> Accrued expense = expense happened, cash not yet paid. Deferred income = cash received, revenue not yet earned. Prepaid expense (asset) = cash paid, expense not yet incurred.</div>
+`,
+summary:"Current assets are the things that turn into cash soon — cash, short-term securities, receivables (net of expected bad debts), inventory (at the lower of cost and NRV), and prepaids. Current liabilities are what's due soon — payables, short-term borrowings, the current part of long-term debt, accrued expenses, and cash received in advance."},
+
+{id:"bs-noncurrent",ch:"Ch 4",tab:"Non-Current Assets",title:"4.4 Non-Current Assets",
+outline:["Non-Current Assets",[
+  ["PPE",[["Cost model (amortized cost)",[]],["Revaluation model (fair value)",[["Same model for whole asset class",[]]]]]],
+  ["Investment property",[["Rental income / appreciation",[]],["Cost or fair value model",[]]]],
+  ["Intangible assets",[["No physical substance",[]],["Revaluation only if active market",[]],["Finite life amortized; indefinite not",[]]]],
+  ["Goodwill",[["Price − fair value of net identifiable assets",[]],["Accounting vs economic goodwill",[]]]],
+  ["Financial assets",[["Amortized cost (hold to maturity)",[]],["FV through OCI",[]],["FV through profit or loss (most equities)",[]]]],
+  ["Deferred tax assets",[["Taxes paid before expense recognized",[]]]]
+]],
+cues:["What are the cost and revaluation models for PPE?","How is investment property different from PPE?","When can intangibles use the revaluation model? Which are amortized?","How is goodwill calculated (3 steps)?","Why would a buyer pay more than fair value of net assets?","Accounting goodwill vs economic goodwill?","When is a financial asset at amortized cost vs FVOCI vs FVPL?","What creates a deferred tax asset?"],
+notes:`
+<h4>Property, Plant & Equipment (PPE)</h4>
+<ul>
+<li><b>[[Property, plant, and equipment]]</b> — tangible assets used in operations for more than one period: land, buildings, equipment, machinery, furniture, natural resources.</li>
+<li>IFRS lets companies pick a model — but must use the <b>same model for a whole asset class</b>:
+<ul><li><b>[[Cost model]]</b>: historical cost − accumulated depreciation (or <b>[[accumulated depletion]]</b>) − impairment losses (i.e. <b>[[amortized cost]]</b>).</li>
+<li><b>[[Revaluation model]]</b>: fair value at the revaluation date − subsequent accumulated depreciation.</li></ul></li>
+</ul>
+<div class="formula">Straight-line depreciation = (Cost − Salvage value) ÷ Useful life
+Net (carrying) amount   = Cost − Accumulated depreciation</div>
+<h4>Investment property</h4>
+<ul><li><b>[[Investment property]]</b> — property held to earn <b>rental income</b> or <b>capital appreciation</b> (not used in operations).</li>
+<li>IFRS choice: <b>cost model</b> (same as PPE) or <b>[[fair value model]]</b>.</li>
+<li>Typical holders: real estate investment and property management companies, life insurers, endowment funds.</li></ul>
+<div class="tip"><b>IFRS vs GAAP:</b> Any <i>choice</i> of model (cost vs revaluation for PPE/intangibles, cost vs fair value for investment property) is an IFRS feature. US GAAP = cost model only. See the IFRS vs US GAAP tab.</div>
+<h4>Intangible assets</h4>
+<ul><li><b>[[Intangible assets]]</b> — identifiable non-monetary assets without physical substance (patents, licenses, trademarks). Identifiable = separable or from contractual/legal rights.</li>
+<li>Cost or revaluation model — but revaluation <b>only if an active market exists</b>.</li>
+<li><b>Finite useful life</b> → amortized systematically. <b>Indefinite life</b> → not amortized.</li></ul>
+<h4>Goodwill</h4>
+<p><b>[[Goodwill]]</b> arises only from an <b>acquisition</b>: the excess of the purchase price over the fair value of the target's net identifiable assets.</p>
+<div class="formula">1. Determine total cost to buy the target (acquiree)
+2. Net identifiable assets = FV of identifiable assets − FV of liabilities & contingent liabilities
+3. Goodwill = Purchase cost − Net identifiable assets acquired</div>
+<p>Why pay extra? Unrecorded value (reputation, distribution system, trained staff), R&D that didn't qualify as an asset, strategic positioning, and <b>[[synergies]]</b>.</p>
+<ul><li><b>[[Accounting goodwill]]</b> — follows accounting standards; recorded <b>only for acquisitions</b>.</li>
+<li><b>[[Economic goodwill]]</b> — based on economic performance; matters to analysts; reflected in stock price (in theory), not necessarily on the balance sheet.</li></ul>
+<h4>Financial assets</h4>
+<p>Investments in another company's stocks, notes, bonds, or government debt. After purchase, measured at either:</p>
+<ul>
+<li><b>Fair value</b> — price to sell an asset/transfer a liability in an orderly market transaction.</li>
+<li><b>Amortized cost</b> — initial amount − principal repayments ± amortization of discount/premium − impairment.</li>
+</ul>
+<table class="t"><tr><th>Category</th><th>When</th><th>Unrealized gains/losses go to</th></tr>
+<tr><td>Amortized cost</td><td>Cash flows = only principal & interest on set dates, and business model is <b>hold to maturity</b> (e.g. long-term gov't bond)</td><td>Not recognized (value changes ignored)</td></tr>
+<tr><td>FV through OCI</td><td>Business model = <b>collect cash flows AND sell</b></td><td><b>[[Other comprehensive income]]</b></td></tr>
+<tr><td>FV through profit or loss</td><td>Most <b>equity securities</b></td><td>Income statement</td></tr></table>
+<p><b>[[Unrealized]]</b> = still owned at period-end. Once sold, the <b>[[realized gain or loss]]</b> always goes to the income statement.</p>
+<h4>Deferred tax assets</h4>
+<ul><li><b>[[Deferred tax assets]]</b> — taxes paid <b>before</b> the related tax expense hits the income statement.</li>
+<li>Arise when actual taxes payable &gt; reported tax expense due to <b>[[temporary timing differences]]</b> (expense claimed in books now, deductible for tax later), or from <b>carried-forward tax losses and credits</b>.</li>
+<li>Recognized only if future taxable income is expected to use them.</li></ul>
+`,
+summary:"Long-term assets include PPE and intangibles (cost or revaluation model), investment property (cost or fair value), goodwill (the premium paid over net identifiable assets in an acquisition), long-term financial assets (amortized cost or fair value depending on the business model), and deferred tax assets (taxes paid early that will reduce future taxes)."},
+
+{id:"bs-equity",ch:"Ch 4",tab:"LT Liabilities & Equity",title:"4.5 Non-Current Liabilities & Equity",
+outline:["Financing Side",[
+  ["Non-current liabilities",[["Non-current unearned revenue (>12 months)",[]],["Long-term financial liabilities",[["Loans, bonds at amortized cost",[]],["Discount/premium amortized to face",[]]]],["Deferred tax liabilities",[]]]],
+  ["Equity components",[["Contributed capital / common shares",[["Authorized ≥ issued ≥ outstanding",[]]]],["Preferred shares",[]],["Treasury shares",[]],["Retained earnings",[]],["Accumulated OCI",[]],["Noncontrolling interest",[]]]],
+  ["Statement of changes in equity",[]]
+]],
+cues:["How is a bond issued at a discount reported over time?","What creates a deferred tax liability?","Authorized vs issued vs outstanding shares?","When are preferred shares equity vs a liability?","What happens to equity when treasury shares are bought?","Retained earnings vs accumulated OCI?","What is noncontrolling interest?","What must the statement of changes in equity show?"],
+notes:`
+<h4>Non-current liabilities</h4>
+<ul>
+<li>Anything not current is non-current (long-term).</li>
+<li><b>[[Non-current unearned revenue]]</b> — prepaid for goods/services to be delivered <b>more than 12 months</b> out.</li>
+<li><b>[[Long-term financial liabilities]]</b> — bank loans, notes and <b>[[bonds payable]]</b>. Usually at <b>amortized cost</b>; at maturity, carrying amount = <b>[[face value]]</b>.</li>
+</ul>
+<table class="t"><tr><th>Issue $10,000,000 bonds at…</th><th>Liability at issue</th><th>Over the life</th><th>At maturity</th></tr>
+<tr><td>Par (100)</td><td class="n">$10,000,000</td><td>No change</td><td class="n">$10,000,000</td></tr>
+<tr><td>97.50 (<b>discount</b>)</td><td class="n">$9,750,000</td><td>$250,000 discount amortized up</td><td class="n">$10,000,000</td></tr>
+<tr><td>Above par (<b>premium</b>)</td><td>&gt; $10M</td><td>Premium amortized down</td><td class="n">$10,000,000</td></tr></table>
+<ul><li><b>[[Deferred tax liabilities]]</b> — income taxes payable in <b>future</b> periods from taxable temporary differences. Typically arise when expenses are deducted for tax <b>earlier</b> than in the books (e.g. faster tax depreciation), or income is taxed <b>later</b> (e.g. undistributed subsidiary profits).</li></ul>
+<div class="tip"><b>Memory trick:</b> DTA = paid tax <i>early</i> → future benefit (asset). DTL = paying tax <i>later</i> → future obligation (liability).</div>
+<h4>Equity = owners' residual claim</h4>
+<p>Made up of money owners put in plus earnings reinvested over time.</p>
+<ul>
+<li><b>[[Contributed capital]]</b> (common stock / <b>[[issued capital]]</b>) — what owners invested. May have a <b>[[par value]]</b> (stated value) or be <b>no par</b>. Must disclose for each class:
+<ul><li><b>[[Authorized shares]]</b> — maximum the company may sell under its articles of incorporation.</li>
+<li><b>[[Issued shares]]</b> — shares actually sold to investors.</li>
+<li><b>[[Outstanding shares]]</b> — issued shares − treasury shares.</li></ul></li>
+<li><b>[[Preferred shares]]</b> — priority over common holders for <b>dividends</b> and <b>assets on liquidation</b>.
+<ul><li>Perpetual, non-redeemable → <b>equity</b>.</li><li>Mandatory redemption at a fixed amount/date → <b>financial liability</b>.</li></ul></li>
+<li><b>[[Treasury shares]]</b> (own shares repurchased) — bought back and held, not cancelled. Reasons: shares undervalued, to fund employee stock options, to limit <b>[[dilution]]</b>. Buying them <b>reduces equity</b> by the cost and reduces shares outstanding. No gain/loss on reissue; <b>non-voting, no dividends</b>.</li>
+<li><b>[[Retained earnings]]</b> — cumulative earnings not paid out as dividends.</li>
+<li><b>[[Accumulated other comprehensive income]]</b> (other reserves) — cumulative OCI. <b>[[Comprehensive income]]</b> = net income (→ retained earnings) + OCI (→ AOCI).</li>
+<li><b>[[Noncontrolling interest]]</b> (minority interest) — minority shareholders' stake in subsidiaries the parent consolidates but doesn't fully own.</li>
+</ul>
+<div class="formula">Ending retained earnings = Beginning RE + Net income − Dividends</div>
+<h4>Statement of changes in equity</h4>
+<p>The <b>[[statement of changes in equity]]</b> (statement of shareholders' equity) explains increases/decreases in equity over the period. IFRS requires: total comprehensive income; effects of retrospectively applied accounting changes; capital transactions with and distributions to owners; and a beginning-to-ending reconciliation of each equity component.</p>
+`,
+summary:"Long-term liabilities include loans and bonds (carried at amortized cost, drifting to face value by maturity), long-term unearned revenue, and deferred tax liabilities. Equity is built from owner contributions and retained earnings, adjusted by preferred shares, treasury share buybacks, accumulated OCI, and noncontrolling interest — all tracked in the statement of changes in equity."},
+
+{id:"bs-analysis",ch:"Ch 4",tab:"BS Analysis + Lab",title:"4.6 Balance Sheet Analysis: Common-Size & Ratios",
+outline:["Balance Sheet Analysis",[
+  ["Liquidity vs solvency",[["Liquidity: short-term commitments",[]],["Solvency: long-term obligations",[]]]],
+  ["Common-size (vertical) analysis",[["Each item ÷ total assets",[]],["Time-series & cross-sectional comparison",[]]]],
+  ["Ratios",[["Liquidity: current, quick, cash",[]],["Solvency: LT D/E, D/E, total debt, financial leverage",[]]]],
+  ["Limitations & judgment",[["Point in time only",[]],["Ignores nearness to cash",[]],["Window dressing at period-end",[]]]],
+  ["Lab: Tamarack Reach Outfitters",[["Classified BS → ratios → decision",[]]]]
+]],
+cues:["Define liquidity vs solvency.","How do you build a vertical common-size balance sheet?","Formulas for current, quick and cash ratios?","Formulas for the four solvency ratios?","Why is the quick ratio stricter than the current ratio?","What are the main limitations of the current ratio?","In the lab, why couldn't Tamarack buy the machine AND pay the dividend?"],
+notes:`
+<h4>Two big questions</h4>
+<ul><li><b>[[Liquidity]]</b> — can the company meet <b>short-term</b> commitments (turn assets into cash, pay operating needs)?</li>
+<li><b>[[Solvency]]</b> — can it meet <b>long-term</b> obligations (financial structure, ability to repay long-term financing)?</li></ul>
+<p>Two tools: <b>common-size analysis</b> and <b>balance sheet ratios</b>.</p>
+<h4>Common-size analysis</h4>
+<ul><li><b>[[Vertical common-size analysis]]</b> — state every balance sheet item as a <b>% of total assets</b>.</li>
+<li>Useful for <b>[[time-series analysis]]</b> (same company over time) and <b>[[cross-sectional analysis]]</b> (vs. peers in same industry).</li></ul>
+<table class="t"><tr><th>Slide example (% of TA)</th><th>A</th><th>B</th><th>C</th><th>What it tells you</th></tr>
+<tr><td>Cash + ST securities</td><td class="n">58.5</td><td class="n">6.2</td><td class="n">33.9</td><td rowspan="2">A is more <b>liquid</b> than B: tons of cash, almost no current liabilities. B's CL (76.9%) exceed its CA.</td></tr>
+<tr><td>Total current liabilities</td><td class="n">0.0</td><td class="n">76.9</td><td class="n">6.2</td></tr>
+<tr><td>Total equity</td><td class="n">99.7</td><td class="n">22.8</td><td class="n">1.5</td><td>A is far more <b>solvent</b> than C (C is 92.3% bond-financed).</td></tr>
+<tr><td>PPE, net</td><td class="n">23.1</td><td class="n">23.1</td><td class="n">47.7</td><td>C likely <b>manufactures in-house</b> (heavy PPE).</td></tr>
+<tr><td>Goodwill + intangibles</td><td class="n">0.0</td><td class="n">9.3</td><td class="n">0.0</td><td>A and C have no goodwill → <b>internal growth</b>, not acquisitions.</td></tr></table>
+<h4>Balance sheet ratios</h4>
+<table class="t"><tr><th>Ratio</th><th>Formula</th><th>Indicates</th></tr>
+<tr><td><b>[[Current ratio]]</b></td><td>Current assets ÷ Current liabilities</td><td rowspan="3">Ability to meet current liabilities (liquidity)</td></tr>
+<tr><td><b>[[Quick ratio]]</b> (acid test)</td><td>(Cash + Marketable securities + Receivables) ÷ CL</td></tr>
+<tr><td><b>[[Cash ratio]]</b></td><td>(Cash + Marketable securities) ÷ CL</td></tr>
+<tr><td><b>[[Long-term debt-to-equity]]</b></td><td>Total LT debt ÷ Total equity</td><td rowspan="4">Financial risk & <b>[[financial leverage]]</b> (solvency)</td></tr>
+<tr><td><b>[[Debt-to-equity]]</b></td><td>Total debt ÷ Total equity</td></tr>
+<tr><td><b>[[Total debt ratio]]</b></td><td>Total debt ÷ Total assets</td></tr>
+<tr><td><b>Financial leverage</b> (<b>[[equity multiplier]]</b>)</td><td>Total assets ÷ Total equity</td></tr></table>
+<p>Quick ratio excludes <b>inventory and prepaids</b> — inventory must be sold first, and prepaid insurance can't pay bills.</p>
+<h4>Limitations — ratios need judgment</h4>
+<ul><li>Current ratio is a rough, <b>single point in time</b> measure.</li>
+<li>It treats all current assets alike, but their <b>nearness to cash</b> varies hugely (securities vs inventory).</li>
+<li>Sensitive to <b>end-of-period</b> financing/operating decisions (window dressing).</li>
+<li>Also judge: is the ratio reasonable for the <b>industry</b>? Is it <b>persistent or temporary</b>? Look at the whole business, competitors, and the economy.</li></ul>
+<h4>Lab worked example — Tamarack Reach Outfitters (Dec 31, 2026)</h4>
+<p>Classification calls from the case:</p>
+<ul>
+<li>Bank $30k + 2-month deposit $10k → <b>cash & equivalents $40k</b> (≤ 3 months). T-bills to sell in Feb → <b>marketable securities $15k</b>.</li>
+<li>Gov't bond held to 2030 → <b>non-current financial asset</b> (amortized cost). Future $5k tax saving → <b>deferred tax asset</b>.</li>
+<li>Building: (350k − 50k) ÷ 30 = 10k/yr × 10 = 100k acc. dep. → net 250k. Machines: (100k − 20k) ÷ 8 = 10k/yr × 4 = 40k → net 60k.</li>
+<li>Customer prepayments $20k → <b>unearned revenue</b>. Wages 7k + electricity 1k + interest 2k → <b>accruals $10k</b>. Credit-union loan due Sept 2027 → <b>current note payable</b>.</li>
+<li>RE = 50k + 30k − 10k = <b>70k</b>.</li>
+</ul>
+<table class="t"><tr><th>Totals</th><th class="n">$</th><th>Ratio</th><th>Result</th></tr>
+<tr><td>Current assets</td><td class="n">160,000</td><td>Working capital (160k − 125k)</td><td class="n">35,000</td></tr>
+<tr><td>Non-current assets</td><td class="n">415,000</td><td>Current ratio (160 ÷ 125)</td><td class="n">1.28×</td></tr>
+<tr><td>Total assets</td><td class="n">575,000</td><td>Quick ratio (40+15+35) ÷ 125</td><td class="n">0.72×</td></tr>
+<tr><td>Current liabilities</td><td class="n">125,000</td><td>Debt ratio — interest-bearing (50+200) ÷ 575</td><td class="n">43.48%</td></tr>
+<tr><td>Non-current liabilities</td><td class="n">200,000</td><td>Total liabilities ratio (325 ÷ 575)</td><td class="n">56.52%</td></tr>
+<tr><td>Equity (180k shares + 70k RE)</td><td class="n">250,000</td><td>Equity multiplier (575 ÷ 250)</td><td class="n">2.30×</td></tr></table>
+<p><b>Decision test:</b> Buying the $40k machine leaves cash at $0, working capital −$5k, current ratio 0.96 (total assets unchanged — one asset swapped for another). Paying the $15k dividend alone drops assets to $560k, RE to $55k, WC to $20k, current ratio 1.16 (resources leave the business). Recommendation: <b>arrange financing first</b>. The balance sheet is one date — you'd also want a monthly cash budget, collection schedule, and a forecast for the new order.</p>
+<div class="tip"><b>Watch the definition:</b> the slide's "total debt ratio" uses total debt; the lab's "debt ratio" used only <i>interest-bearing</i> debt, and a separate "total liabilities ratio" used all liabilities. Read which one the question wants.</div>
+`,
+summary:"Analysts use common-size balance sheets (everything as a % of total assets) and ratios to judge liquidity (current, quick, cash ratios) and solvency (debt and leverage ratios). Ratios are snapshots that need judgment, industry context, and cash-timing information — the Tamarack lab shows a balance sheet alone can't settle a spending decision."},
+
+/* ============================ CHAPTER 5 ============================ */
+{id:"cf-classify",ch:"Ch 5",tab:"CFS Basics",title:"5.1 Purpose & Classification of Cash Flows",
+outline:["Cash Flow Statement",[
+  ["Cash basis vs accrual basis",[["Income statement: when earned",[]],["CFS: when cash moves",[]]]],
+  ["Three activities",[["Operating (CFO)",[]],["Investing (CFI)",[]],["Financing (CFF)",[]]]],
+  ["IFRS vs US GAAP choices",[["Interest & dividends",[]]]],
+  ["Non-cash transactions",[["Excluded; disclosed in notes",[]]]]
+]],
+cues:["Why can a profitable company still fail?","What goes in operating, investing, and financing?","Under IFRS, where can interest/dividends received and paid go?","Under US GAAP, where must they go?","What is a non-cash transaction and how is it reported?","Why is operating cash flow more sustainable than other sources?"],
+notes:`
+<h4>Why a cash flow statement?</h4>
+<ul>
+<li>The <b>[[cash flow statement]]</b> shows cash receipts and payments during a period.</li>
+<li>It is <b>cash-based</b>; the income statement is <b>[[accrual]]-based</b> (revenue when earned, not when collected).</li>
+<li>A company selling everything on account could show big profits but <b>zero cash</b> — and not survive.</li>
+<li>It reconciles <b>beginning and ending cash</b> on the balance sheet.</li>
+<li>Answers: Does operating cash cover new investments, or is the company borrowing? Are dividends paid from operations, asset sales, or debt?</li>
+<li>Cash from operations can continue indefinitely; cash from selling assets or borrowing <b>cannot</b>. Helps users assess liquidity, solvency, and <b>[[financial flexibility]]</b>.</li>
+</ul>
+<h4>The three categories</h4>
+<table class="t"><tr><th>Activity</th><th>What it covers</th><th>Examples</th></tr>
+<tr><td><b>[[Operating activities]]</b></td><td>Day-to-day revenue-generating activities + anything not investing/financing</td><td>Cash from customers; paid to suppliers, employees, for taxes</td></tr>
+<tr><td><b>[[Investing activities]]</b></td><td>Buying and selling long-term assets and other investments</td><td>Buy equipment; proceeds from selling equipment</td></tr>
+<tr><td><b>[[Financing activities]]</b></td><td>Obtaining or repaying capital (equity and debt)</td><td>Issue/repay debt; issue/repurchase shares; dividends paid (GAAP)</td></tr></table>
+<p><b>Slide example:</b> Bought equipment (€200,000), sold equipment for €120,000, plus a loss on sale and a debt issue → CFI = (200,000) + 120,000 = <b>(€80,000)</b>. The loss is not a cash flow; the debt issue is financing.</p>
+<h4>IFRS vs US GAAP: interest & dividends</h4>
+<table class="t"><tr><th>Item</th><th>IFRS (choice)</th><th>US GAAP (fixed)</th></tr>
+<tr><td>Interest received</td><td>Operating or Investing</td><td>Operating</td></tr>
+<tr><td>Interest paid</td><td>Operating or Financing</td><td>Operating</td></tr>
+<tr><td>Dividends received</td><td>Operating or Investing</td><td>Operating</td></tr>
+<tr><td>Dividends paid</td><td>Operating or Financing</td><td><b>Financing</b></td></tr></table>
+<div class="tip"><b>Trick:</b> Under US GAAP, only <i>dividends paid</i> leaves operating. Everything else interest/dividend-related is operating.</div>
+<p><b>Slide example:</b> Issue a $30,000 180-day note to buy inventory + $110,000 LT debt to buy equipment → CFO <b>decreases $30,000</b> (inventory), CFF increases $140,000 (both debts), CFI −$110,000. Same under IFRS and GAAP.</p>
+<h4>Non-cash activities</h4>
+<ul><li>A <b>[[non-cash transaction]]</b> involves no cash in or out — e.g. issuing stock as a dividend, or converting a <b>[[convertible bond]]</b>/convertible preferred into common shares.</li>
+<li><b>Not</b> included in the cash flow statement; significant ones must be disclosed in a <b>note or supplementary schedule</b>.</li></ul>
+`,
+summary:"The cash flow statement tracks actual cash in and out, split into operating, investing, and financing activities, and ties beginning cash to ending cash. IFRS gives choices for where interest and dividends go; US GAAP fixes them (only dividends paid is financing). Non-cash deals are left out and disclosed in the notes."},
+
+{id:"cf-methods",ch:"Ch 5",tab:"Direct vs Indirect",title:"5.2 Direct vs Indirect Method & Statement Linkages",
+outline:["Operating Section Formats",[
+  ["Direct method",[["Lists each cash receipt & payment",[]],["Removes accruals entirely",[]],["Analysts prefer it",[]]]],
+  ["Indirect method",[["Starts from net income",[]],["Adjusts non-cash, non-operating, WC changes",[]],["Most companies disclose this",[]]]],
+  ["Linkages",[["Cash: beginning BS → CFS → ending BS",[]],["Accrual vs cash gap → change in BS account",[["Beg A/R + Revenue − Cash collected = End A/R",[]]]]]]
+]],
+cues:["What does the direct method show?","What does the indirect method start with and adjust for?","What's the main advantage of each method?","How does the CFS link the two balance sheets?","Why does an accrual/cash difference change a balance sheet account?","Which method do companies usually report? Which do analysts prefer?"],
+notes:`
+<h4>Two allowed formats (operating section only)</h4>
+<ul>
+<li><b>[[Direct method]]</b> — lists each specific <b>cash inflow and outflow</b> (cash from customers, cash paid to suppliers, etc.). It strips out all accruals and shows the <b>sources</b> of operating cash, not just the net result.</li>
+<li><b>[[Indirect method]]</b> — starts with <b>net income</b> and adjusts for <b>non-cash items</b>, <b>non-operating items</b>, and <b>net changes in operating accruals</b>. Its strength: it explains <b>why net income and operating cash flow differ</b>.</li>
+</ul>
+<p>Investing and financing sections look the same under both methods. Examples in slides: Unilever, Telefónica, Tech Data.</p>
+<div class="tip"><b>Practical point:</b> Companies usually disclose only the indirect method, but analysts prefer direct-format info — so you learn to convert indirect → (approximate) direct.</div>
+<h4>How the statements link</h4>
+<ul>
+<li>Cash is an asset. Beginning cash (last year's BS) + receipts − payments (CFS) = ending cash (this year's BS).</li>
+<li>Any difference between accrual and cash accounting for an operating item shows up as a change in a (usually short-term) asset or liability.</li>
+</ul>
+<div class="formula">Beginning A/R (BS) + Revenue (IS) − Cash collected (CFS) = Ending A/R (BS)</div>
+<p>This "T-account roll-forward" logic is the engine behind every direct-method calculation in the next section.</p>
+`,
+summary:"Operating cash flow can be shown directly (each cash receipt and payment) or indirectly (net income adjusted back to cash). The cash flow statement is the bridge between two balance sheets: every accrual-vs-cash gap appears as a change in a working capital account."},
+
+{id:"cf-direct",ch:"Ch 5",tab:"Direct Method Calcs",title:"5.3 Preparing Operating Cash Flow: Direct Method",
+outline:["Direct Method Line Items",[
+  ["Cash from customers",[["Revenue − ↑A/R (+ ↓A/R)",[]]]],
+  ["Cash to suppliers",[["COGS + ↑Inventory = Purchases",[]],["Purchases − ↑A/P (+ ↓A/P)",[]]]],
+  ["Cash to employees",[["Wage expense − ↑Wages payable",[]]]],
+  ["Other operating expenses",[["+ ↑Prepaids, − ↑Accrued liabilities",[]]]],
+  ["Interest & taxes",[["Expense − ↑Payable (+ ↓Payable)",[]]]]
+]],
+cues:["Formula for cash received from customers?","How do you get purchases from COGS?","Formula for cash paid to suppliers?","How do prepaid expenses and accrued liabilities affect cash paid for other expenses?","Formula for cash paid for interest and taxes?","What is the general rule for asset vs liability changes?"],
+notes:`
+<h4>The universal rule</h4>
+<div class="formula">Operating ASSET goes UP   → less cash (subtract from revenue / add to expense)
+Operating LIABILITY goes UP → more cash kept (add to revenue / subtract from expense)</div>
+<h4>1. Cash received from customers</h4>
+<div class="formula">Cash from customers = Revenue − Increase in A/R  (or + Decrease in A/R)</div>
+<p><b>Acme:</b> 23,598 − 55 = <b>$23,543</b>. Check: Beg A/R 957 + revenue 23,598 − 23,543 = End A/R 1,012 ✓</p>
+<p><b>Blue Bayou:</b> Revenue $50M + A/R decrease $12M = <b>$62M</b>.</p>
+<h4>2. Cash paid to suppliers (two steps)</h4>
+<div class="formula">Purchases = COGS + Increase in inventory (− Decrease)
+Cash paid to suppliers = Purchases − Increase in A/P (+ Decrease in A/P)</div>
+<p><b>Acme:</b> 11,456 + 707 = 12,163 purchases; 12,163 − 263 = <b>$11,900</b>.</p>
+<p><b>Orange Beverages:</b> COGS $100M − inventory decrease $6M = $94M purchases; + A/P decrease $2M = <b>$96M</b>. (Total assets/liabilities changes are distractors.)</p>
+<h4>3. Cash paid to employees</h4>
+<div class="formula">Cash to employees = Salary & wage expense − Increase in wages payable</div>
+<p><b>Acme:</b> 4,123 − 10 = <b>$4,113</b>.</p>
+<h4>4. Cash paid for other operating expenses</h4>
+<div class="formula">= Other op. expenses + Increase in prepaids (− Decrease)
+                    − Increase in accrued liabilities (+ Decrease)</div>
+<p><b>Acme:</b> 3,577 − 23 (prepaids fell) − 22 (accruals rose) = <b>$3,532</b>.</p>
+<p><b>Black Ice:</b> $30M + $4M prepaid increase + $7M accrued utilities decrease = <b>$41M</b>.</p>
+<h4>5. Interest and income taxes</h4>
+<div class="formula">Cash paid for interest = Interest expense − ↑Interest payable (+ ↓)
+Cash paid for taxes    = Tax expense − ↑Taxes payable (+ ↓)</div>
+<p><b>Acme:</b> Interest 246 + 12 (payable fell) = <b>$258</b>. Taxes 1,139 − 5 = <b>$1,134</b>.</p>
+<h4>Acme — direct method CFO</h4>
+<table class="t"><tr><td>Cash received from customers</td><td class="n">23,543</td></tr>
+<tr><td>Cash paid to suppliers</td><td class="n">(11,900)</td></tr>
+<tr><td>Cash paid to employees</td><td class="n">(4,113)</td></tr>
+<tr><td>Cash paid for other operating expenses</td><td class="n">(3,532)</td></tr>
+<tr><td>Cash paid for interest</td><td class="n">(258)</td></tr>
+<tr><td>Cash paid for income tax</td><td class="n">(1,134)</td></tr>
+<tr class="tot"><td>Net cash from operating activities</td><td class="n">2,606</td></tr></table>
+<p><i>Note: depreciation and the gain on sale never appear in the direct method — they aren't cash.</i></p>
+`,
+summary:"Direct-method operating cash flow is built line by line: start with each income statement item and adjust it for the change in its related balance sheet account. Increases in operating assets reduce cash; increases in operating liabilities preserve cash."},
+
+{id:"cf-invfin",ch:"Ch 5",tab:"Investing, Financing & Indirect",title:"5.4 Investing, Financing & the Indirect Method",
+outline:["Rest of the Statement",[
+  ["Investing",[["Cost of equipment sold (roll-forward)",[]],["Accumulated depreciation on equipment sold",[]],["Cash = Book value + Gain (− Loss)",[]]]],
+  ["Financing",[["Debt issued/retired",[]],["Shares issued/repurchased",[]],["Dividends = Beg RE + NI − End RE",[]]]],
+  ["Indirect method",[["Start with net income",[]],["+ Non-cash expenses (depreciation)",[]],["− Gains / + Losses (non-operating)",[]],["± Working capital changes",[]]]]
+]],
+cues:["How do you find the historical cost of equipment sold?","How do you find accumulated depreciation on equipment sold?","How do you get cash proceeds from an equipment sale?","How do you back out dividends paid?","What three adjustments turn net income into CFO?","Why is a gain subtracted in the indirect method?"],
+notes:`
+<h4>Investing: cash from selling equipment (3 steps)</h4>
+<div class="formula">1. Cost of equipment sold  = Beg equipment + Purchases − End equipment
+2. Acc. dep. on equip sold  = Beg acc. dep. + Depreciation expense − End acc. dep.
+3. Book value               = Cost sold − Acc. dep. on equip sold
+   Cash received            = Book value + Gain  (or − Loss)</div>
+<p><b>Acme:</b> 8,555 + 1,300 − 8,798 = 1,057 cost; 2,891 + 1,052 − 3,443 = 500 acc. dep.; BV 557 + gain 205 = <b>$762</b>. CFI = 762 − 1,300 = <b>(538)</b>.</p>
+<p><b>Copper Inc.:</b> Cost sold = 100 + 15 − 109 = 6; acc. dep. = 30 + 8 − 36 = 2; BV = 4; + gain 12 = <b>$16M</b>.</p>
+<h4>Financing</h4>
+<ul><li>Retiring long-term debt (Acme: $500) and repurchasing common stock (Acme: $600) are <b>financing outflows</b>.</li></ul>
+<div class="formula">Dividends paid = Beginning RE + Net income − Ending RE</div>
+<p><b>Acme:</b> 2,876 + 2,210 − 3,966 = <b>$1,120</b>. CFF = (500) + (600) + (1,120) = <b>(2,220)</b>.</p>
+<h4>Acme overall</h4>
+<p>CFO 2,606 − CFI 538 − CFF 2,220 = <b>net decrease of $152</b> (cash $1,163 → $1,011). Operations comfortably funded investing, but debt repayment, buybacks and dividends drained cash overall.</p>
+<h4>Indirect method</h4>
+<p>Start with net income, then adjust for: (a) <b>[[non-operating activities]]</b>, (b) <b>[[non-cash expenses]]</b>, (c) changes in <b>operating working capital</b>.</p>
+<table class="t"><tr><th>Acme indirect CFO</th><th class="n">$</th><th>Why</th></tr>
+<tr><td>Net income</td><td class="n">2,210</td><td>Starting point</td></tr>
+<tr><td>Depreciation expense</td><td class="n">1,052</td><td>Non-cash expense → add back</td></tr>
+<tr><td>Gain on sale of equipment</td><td class="n">(205)</td><td>Non-operating; cash is in investing → remove</td></tr>
+<tr><td>Increase in A/R</td><td class="n">(55)</td><td>Asset ↑ → cash ↓</td></tr>
+<tr><td>Increase in inventory</td><td class="n">(707)</td><td>Asset ↑</td></tr>
+<tr><td>Decrease in prepaid expenses</td><td class="n">23</td><td>Asset ↓</td></tr>
+<tr><td>Increase in A/P</td><td class="n">263</td><td>Liability ↑</td></tr>
+<tr><td>Increase in wages payable</td><td class="n">10</td><td>Liability ↑</td></tr>
+<tr><td>Decrease in interest payable</td><td class="n">(12)</td><td>Liability ↓</td></tr>
+<tr><td>Increase in income tax payable</td><td class="n">5</td><td>Liability ↑</td></tr>
+<tr><td>Increase in other accrued liabilities</td><td class="n">22</td><td>Liability ↑</td></tr>
+<tr class="tot"><td>Net cash from operating activities</td><td class="n">2,606</td><td>Same as direct ✓</td></tr></table>
+<p><b>Pinkerly example:</b> NI 30 + dep 7 − A/R ↑15 + inventory ↓3 + A/P ↑10 = <b>CFO 35</b> (total adjustment +5).</p>
+<div class="tip"><b>Check yourself:</b> Direct and indirect methods must give the <i>same</i> CFO. Only the presentation differs.</div>
+`,
+summary:"To find investing cash, roll forward the equipment and accumulated depreciation accounts to get the book value sold, then add the gain. Financing cash comes from changes in debt, shares, and dividends (backed out of retained earnings). The indirect method gets to the same operating cash flow by adding back non-cash expenses, removing gains, and adjusting for working capital changes."},
+
+{id:"cf-analysis",ch:"Ch 5",tab:"CF Analysis",title:"5.5 Cash Flow Statement Analysis",
+outline:["Analyzing Cash Flows",[
+  ["Step 1: Major sources & uses",[["Mature: CFO is main source",[]],["Growth: CFO can be negative early",[]]]],
+  ["Step 2: Drivers of CFO",[["CFO > NI expected (mature)",[]],["High NI + weak CFO = poor earnings quality",[]]]],
+  ["Step 3: Investing line items",[["Capex, acquisitions, securities",[]],["How is capex funded?",[]]]],
+  ["Step 4: Financing line items",[["Raising or repaying? Why?",[]],["Dividends & buybacks",[]]]]
+]],
+cues:["What should be the main source of cash for a mature company?","Why can a growth company have negative operating cash flow?","Why should CFO usually exceed net income for a mature firm?","What does high net income with weak CFO suggest?","What do you look for in the investing section?","What do you look for in the financing section?"],
+notes:`
+<h4>Four-step evaluation</h4>
+<p><b>Step 1 — Major sources and uses of cash</b> (they depend on the company's <b>stage of growth</b>):</p>
+<ul><li><b>Mature company:</b> operating activities should be the <b>primary source</b>. Use cash for investing if there are good opportunities; otherwise <b>return it to capital providers</b> (financing).</li>
+<li><b>New/growth company:</b> CFO may be <b>negative</b> for a while as it builds inventory and receivables (extending credit to new customers). Eventually cash must come mainly from operations.</li></ul>
+<p><b>Step 2 — Determinants of operating cash flow</b></p>
+<ul><li>Mature company: CFO should <b>exceed net income</b>, because NI includes non-cash expenses (depreciation, amortization).</li>
+<li>NI vs CFO is a test of <b>[[earnings quality]]</b>: high NI but weak CFO → possibly <b>aggressive accounting</b> boosting profit without generating cash.</li>
+<li>Also check the <b>variability</b> of earnings and cash flow. Ask: What drives CFO? Is it above or below NI, and why? Is it consistent?</li></ul>
+<p><b>Step 3 — Investing section:</b> evaluate each line item — how much goes to PPE (capex), to acquiring companies, to liquid investments, and how much is raised selling them. If capex is large, is it funded by <b>excess CFO or by financing</b>? If assets are being sold, find out <b>why</b>.</p>
+<p><b>Step 4 — Financing section:</b> is the company raising or repaying capital, and from what sources? If it borrows every year, when does repayment come due? Dividends and buybacks are two ways of returning capital. Always ask <b>why</b> capital is raised or repaid.</p>
+`,
+summary:"Analyzing cash flows means asking where cash comes from and where it goes, and whether that fits the company's life stage. Healthy mature firms fund themselves from operations, with CFO above net income; a big gap the other way can flag poor earnings quality."},
+
+{id:"ifrs-gaap",ch:"Compare",tab:"IFRS vs US GAAP",kick:"Cross-chapter · How to tell the standards apart",title:"IFRS vs US GAAP: Spotting the Difference",
+outline:["IFRS vs US GAAP",[
+  ["Big idea",[["IFRS = choices / flexibility",[]],["US GAAP = fixed rules",[]]]],
+  ["Ch 5: interest & dividends (most tested)",[["Received → Operating or Investing (IFRS)",[]],["Paid → Operating or Financing (IFRS)",[]],["GAAP: all Operating except dividends paid → Financing",[]]]],
+  ["Ch 4: balance sheet",[["Title: Statement of Financial Position vs Balance Sheet",[]],["Liquidity-based presentation: IFRS option",[]],["Inventory: no LIFO under IFRS",[]],["Revaluation / fair value models: IFRS option",[]]]],
+  ["Same under both",[["Current vs non-current split required",[]],["Debt issued = financing; capex = investing",[]],["Non-cash transactions disclosed in notes",[]]]]
+]],
+cues:["What is the one-word clue that a rule is IFRS?","Under IFRS, where can interest received / interest paid go?","Under IFRS, where can dividends received / dividends paid go?","Under US GAAP, which ONE of the four goes to financing?","Which classification is acceptable under BOTH standards for each item?","Which inventory method is banned under IFRS?","Which balance sheet format option exists only under IFRS?","Which company in the slides used IFRS, and which used US GAAP?"],
+notes:`
+<h4>The one rule that unlocks most questions</h4>
+<div class="formula">IFRS    = gives companies CHOICES  ("may", "either … or", "permitted")
+US GAAP = fixed, one answer       ("always", "must", "discretion not permitted")</div>
+<p>If an answer choice describes an <b>option</b> or a <b>choice of model</b>, it's almost certainly IFRS. If it says something is <b>always</b> classified one way, think US GAAP.</p>
+
+<h4>1. Interest & dividends on the cash flow statement (slide 7) — the #1 exam item</h4>
+<table class="t"><tr><th>Item</th><th>IFRS (choice)</th><th>US GAAP (fixed)</th><th>Safe under BOTH</th></tr>
+<tr><td>Interest <b>received</b></td><td>Operating <b>or</b> Investing</td><td>Operating</td><td>Operating</td></tr>
+<tr><td>Dividends <b>received</b></td><td>Operating <b>or</b> Investing</td><td>Operating</td><td>Operating</td></tr>
+<tr><td>Interest <b>paid</b></td><td>Operating <b>or</b> Financing</td><td>Operating</td><td>Operating</td></tr>
+<tr><td>Dividends <b>paid</b></td><td>Operating <b>or</b> Financing</td><td><b>Financing</b></td><td>Financing</td></tr></table>
+<p><b>How to remember the IFRS options:</b></p>
+<ul>
+<li>Money <b>RECEIVED</b> is a return on an <b>investment</b> → <b>Operating or Investing</b>. Never financing.</li>
+<li>Money <b>PAID</b> is a cost of <b>capital</b> you raised → <b>Operating or Financing</b>. Never investing.</li>
+<li><b>US GAAP:</b> "Everything's operating, except dividends paid → financing."</li>
+</ul>
+<div class="tip"><b>MCQ traps:</b> (1) "Under IFRS, interest paid may be classified as investing" → <b>false</b>. (2) "Under US GAAP, dividends received are investing" → <b>false</b>, always operating. (3) "Under US GAAP, interest paid is financing" → <b>false</b>, it's operating. (4) A question that says "IFRS" and asks where dividends paid go: look for the answer with <b>both</b> operating and financing.</div>
+
+<h4>2. Everything else in Ch 5 is the SAME under both</h4>
+<ul>
+<li>The three categories (operating / investing / financing) and how ordinary items are classified. Slide 8's example (a note used to buy inventory plus long-term debt used to buy equipment) explicitly says the treatment is <b>the same under US GAAP</b>.</li>
+<li>Both the <b>direct</b> and <b>indirect</b> methods are allowed under both.</li>
+<li>Non-cash transactions are excluded from the statement and disclosed in a note or schedule.</li>
+</ul>
+
+<h4>3. Balance sheet differences from Ch 4</h4>
+<table class="t"><tr><th>Topic</th><th>IFRS</th><th>US GAAP</th><th>Source</th></tr>
+<tr><td>Statement title</td><td>Usually <b>Statement of Financial Position</b> (SAP Group, Germany)</td><td>Usually <b>Balance Sheet</b> (Apple, U.S.)</td><td>Slides</td></tr>
+<tr><td>Current / non-current split</td><td>Required, <b>except</b> a <b>liquidity-based presentation</b> is allowed when more reliable and relevant (banks, e.g. HSBC)</td><td>Required</td><td>Slides</td></tr>
+<tr><td>Order/format of items</td><td>IFRS does not prescribe an order</td><td>—</td><td>Slides</td></tr>
+<tr><td>Inventory cost methods</td><td>FIFO, weighted average, specific ID <b>only</b></td><td>Also allows <b>LIFO</b></td><td>IFRS: slides · GAAP: beyond slides</td></tr>
+<tr><td>Inventory measurement</td><td>Lower of cost and NRV</td><td>Lower of cost and NRV for most methods (LIFO uses a "market" test)</td><td>IFRS: slides · GAAP: beyond slides</td></tr>
+<tr><td>PPE</td><td><b>Cost or revaluation</b> model (same model for a whole class)</td><td>Cost model only</td><td>IFRS: slides · GAAP: beyond slides</td></tr>
+<tr><td>Intangible assets</td><td><b>Cost or revaluation</b> (revaluation only if active market)</td><td>Cost model only</td><td>IFRS: slides · GAAP: beyond slides</td></tr>
+<tr><td>Investment property</td><td><b>Cost or fair value</b> model</td><td>No separate category; held at cost</td><td>IFRS: slides · GAAP: beyond slides</td></tr></table>
+<div class="tip"><b>About "beyond slides":</b> your slides only state the IFRS rule for these rows. The US GAAP side is standard textbook knowledge, added so you can rule out wrong answers. If a question is built only from the slides, the IFRS column is what's being tested.</div>
+
+<h4>Quick decision checklist for a quiz question</h4>
+<ol>
+<li>Does the question name a standard ("under IFRS…", "a US company…", "Apple", "SAP")? Use that standard's column.</li>
+<li>Does an answer say <b>"may be classified as either…"</b>? → that's the IFRS answer.</li>
+<li>Is the item <b>interest or dividends</b>? Use received → O/I, paid → O/F (IFRS), or "all operating except dividends paid" (GAAP).</li>
+<li>Does an answer mention <b>LIFO</b>, <b>revaluation</b>, or <b>liquidity-based presentation</b>? LIFO = GAAP only. Revaluation / liquidity-based = IFRS only.</li>
+<li>Asked what's acceptable under <b>both</b>? Operating for interest and dividends received and for interest paid; financing for dividends paid.</li>
+</ol>
+`,
+summary:"IFRS gives companies choices; US GAAP gives one fixed answer. On the cash flow statement, under IFRS money received can be operating or investing and money paid can be operating or financing, while US GAAP puts everything in operating except dividends paid (financing). On the balance sheet, options like liquidity-based presentation, revaluation and fair value models are IFRS features, and LIFO is a US GAAP-only method."}
+];
+
+/* -------------------------- GLOSSARY -------------------------- */
+const G = [
+["Accounting goodwill","Goodwill recognized under accounting standards; recorded only when one company acquires another.","4.4"],
+["Accounts payable / Trade payables","Amounts owed to vendors for goods and services bought on credit.","4.3"],
+["Accounts receivable / Trade receivables","Amounts customers owe for goods or services already delivered; reported at net realizable value.","4.3"],
+["Accrual","Accounting that records revenue when earned and expenses when incurred, regardless of when cash moves.","5.1"],
+["Accrued expenses","Expenses recognized on the income statement but not yet paid at the balance sheet date (e.g. unpaid wages).","4.3"],
+["Accumulated depletion","Total cost of a natural resource (minerals, oil) charged to expense so far; reduces the asset's carrying value.","4.4"],
+["Accumulated other comprehensive income","The running total of other comprehensive income/loss, shown in equity (also called other reserves).","4.5"],
+["Allowance for doubtful accounts","A contra-asset estimating receivables that won't be collected.","4.3"],
+["Amortized cost","Initial amount, minus principal repaid, plus/minus amortized discount or premium, minus impairment.","4.4"],
+["Assets","Resources controlled from past events that are expected to bring future economic benefits.","4.1"],
+["Authorized shares","The maximum number of shares a company may issue under its articles of incorporation.","4.5"],
+["Balance sheet","A snapshot of a company's assets, liabilities, and equity at a point in time.","4.1"],
+["Bonds payable","Long-term fixed-income securities a company issues to investors; carried at amortized cost.","4.5"],
+["Cash equivalents","Highly liquid investments with original maturities of 3 months or less (T-bills, commercial paper, money market funds).","4.3"],
+["Cash flow statement","Report of cash receipts and payments over a period, split into operating, investing, and financing.","5.1"],
+["Cash ratio","(Cash + Marketable securities) ÷ Current liabilities — the strictest liquidity measure.","4.6"],
+["Classified balance sheet","A balance sheet that separates current from non-current assets and liabilities.","4.2"],
+["Commercial paper","Short-term unsecured debt issued by companies; a cash equivalent for the holder or a current liability for the issuer.","4.3"],
+["Comprehensive income","Net income plus other comprehensive income.","4.5"],
+["Contra account","An account that offsets another (e.g. allowance for doubtful accounts reduces A/R).","4.3"],
+["Contributed capital / Issued capital","Money owners invested in exchange for shares.","4.5"],
+["Convertible bond","A bond that can be exchanged for common shares; conversion is a non-cash transaction.","5.1"],
+["Cost model","Asset carried at historical cost less accumulated depreciation/depletion and impairment.","4.4"],
+["Cost of goods sold","The cost of inventory sold during the period, reported as an expense.","4.3"],
+["Cross-sectional analysis","Comparing a company to others in the same industry at the same time.","4.6"],
+["Current assets","Assets expected to be turned into cash or used up within one year or one operating cycle, whichever is greater.","4.2"],
+["Current liabilities","Obligations due within one year or one operating cycle, whichever is greater.","4.2"],
+["Current portion of long-term liabilities","The part of long-term debt due within the next year; shown as current.","4.3"],
+["Current ratio","Current assets ÷ Current liabilities.","4.6"],
+["Debt-to-equity","Total debt ÷ Total equity — financial risk and leverage.","4.6"],
+["Deferred income","Cash received before goods or services are delivered (unearned revenue); a liability.","4.3"],
+["Deferred tax assets","Taxes paid before the related tax expense is recognized; reduces future taxes.","4.4"],
+["Deferred tax liabilities","Taxes that will be payable in future periods because of taxable temporary differences.","4.5"],
+["Dilution","Reduction in existing owners' percentage stake when new shares are issued.","4.5"],
+["Direct method","Shows operating cash flow as specific cash receipts and payments.","5.2"],
+["Earnings quality","How well reported profits reflect real, sustainable cash generation; high NI with weak CFO is a warning sign.","5.5"],
+["Economic goodwill","Value from a firm's economic performance; reflected in stock price, not necessarily on the balance sheet.","4.4"],
+["Equity","Owners' residual interest in assets after deducting liabilities (A − L).","4.1"],
+["Equity multiplier / Financial leverage","Total assets ÷ Total equity.","4.6"],
+["Face value","The principal amount repaid on a bond at maturity (par).","4.5"],
+["Fair value","Price received to sell an asset or paid to transfer a liability in an orderly market transaction.","4.1"],
+["Fair value model","Investment property carried at current fair value instead of depreciated cost.","4.4"],
+["FIFO","First-in, first-out inventory costing; allowed under IFRS.","4.3"],
+["Financial flexibility","A company's ability to raise or redirect cash to handle needs and opportunities.","5.1"],
+["Financing activities","Cash flows from obtaining or repaying capital (debt and equity).","5.1"],
+["Finished goods","Completed inventory ready for sale.","4.3"],
+["Goodwill","Excess of acquisition price over the fair value of net identifiable assets acquired.","4.4"],
+["IFRS","International Financial Reporting Standards; principles-based and gives companies choices (e.g. where interest and dividends go on the CFS, revaluation models).","IFRS vs GAAP"],
+["Historical cost","The original amount paid for an asset.","4.1"],
+["Indirect method","Derives operating cash flow by adjusting net income for non-cash, non-operating, and working capital items.","5.2"],
+["Intangible assets","Identifiable non-monetary assets without physical substance (patents, licenses, trademarks).","4.4"],
+["Inventories","Goods held for sale or to be used in production; measured at the lower of cost and NRV under IFRS.","4.3"],
+["Investing activities","Cash flows from buying and selling long-term assets and other investments.","5.1"],
+["Investment property","Property held to earn rent or capital appreciation, not used in operations.","4.4"],
+["Issued shares","Shares actually sold to investors.","4.5"],
+["Liabilities","Obligations from past events expected to cause a future outflow of economic benefits.","4.1"],
+["Liquidity","Ability to meet short-term obligations; an asset's nearness to cash.","4.6"],
+["Liquidity-based presentation","IFRS option listing assets and liabilities in order of liquidity; common for banks.","4.2"],
+["Long-term debt-to-equity","Total long-term debt ÷ Total equity.","4.6"],
+["Long-term financial liabilities","Long-term loans, notes, and bonds payable.","4.5"],
+["Marketable securities","Publicly traded debt or equity investments.","4.3"],
+["Mixed model","Balance sheet mixing historical cost and fair value measurements.","4.1"],
+["Money market funds","Funds investing in very short-term debt; usually cash equivalents.","4.3"],
+["Net realizable value","Estimated selling price less costs to complete and costs to sell (for inventory), or expected collectible amount (for receivables).","4.3"],
+["Non-cash expenses","Expenses that reduce net income without using cash (e.g. depreciation); added back in the indirect method.","5.4"],
+["Non-cash transaction","A transaction with no cash inflow or outflow; disclosed in a note, not on the CFS.","5.1"],
+["Non-current assets","Long-term assets expected to provide benefits beyond one year/operating cycle.","4.2"],
+["Non-current liabilities","Obligations not due within one year/operating cycle.","4.2"],
+["Non-current unearned revenue","Prepayments for goods/services to be delivered more than 12 months out.","4.5"],
+["Non-operating activities","Items like gains/losses on asset sales; removed from net income in the indirect method.","5.4"],
+["Noncontrolling interest","Minority shareholders' equity in subsidiaries consolidated but not wholly owned by the parent.","4.5"],
+["Notes payable","Amounts owed to creditors under a formal loan agreement.","4.3"],
+["Operating activities","Day-to-day revenue-generating cash flows and anything not investing or financing.","5.1"],
+["Operating cycle","Average time from acquiring inventory to collecting cash from sales (CCC + payables period).","4.2"],
+["Other comprehensive income","Gains/losses not included in net income (e.g. unrealized gains on FVOCI assets).","4.4"],
+["Outstanding shares","Issued shares minus treasury shares.","4.5"],
+["Par value","Nominal stated value per share (or per bond).","4.5"],
+["Preferred shares","Shares with priority over common for dividends and liquidation; equity if perpetual, liability if mandatorily redeemable.","4.5"],
+["Prepaid expenses","Operating costs paid in advance (e.g. insurance); a current asset.","4.3"],
+["Property, plant, and equipment","Tangible assets used in operations over more than one period.","4.4"],
+["Quick ratio","(Cash + Marketable securities + Receivables) ÷ Current liabilities; excludes inventory and prepaids.","4.6"],
+["Raw materials","Inputs waiting to be used in manufacturing.","4.3"],
+["Realized gain or loss","Gain or loss on an asset that has been sold; always on the income statement.","4.4"],
+["Residual interest","What remains for owners after liabilities are subtracted from assets.","4.1"],
+["Retained earnings","Cumulative earnings not paid out as dividends.","4.5"],
+["Revaluation model","Asset carried at fair value at revaluation date less later accumulated depreciation.","4.4"],
+["Shareholders' / Owners' equity","Another name for equity.","4.1"],
+["Solvency","Ability to meet long-term financial obligations.","4.6"],
+["Specific identification","Inventory costing that tracks the actual cost of each item; allowed under IFRS.","4.3"],
+["Statement of changes in equity","Shows increases and decreases in each component of equity over the period.","4.5"],
+["Statement of financial position / condition","Other names for the balance sheet (IFRS term).","4.1"],
+["Synergies","Extra value expected from combining two companies; one reason goodwill exists.","4.4"],
+["Temporary timing differences","Differences between book and tax income that reverse over time, creating deferred taxes.","4.4"],
+["Time-series analysis","Comparing a company's figures across periods.","4.6"],
+["Total debt ratio","Total debt ÷ Total assets.","4.6"],
+["Trade credit","Credit given by suppliers, recorded as accounts payable.","4.3"],
+["Treasury bills","Short-term government debt; a classic cash equivalent or marketable security.","4.3"],
+["Treasury shares","Company's own shares repurchased and held; reduce equity, non-voting, no dividends.","4.5"],
+["Unrealized","Changes in value of an asset still owned at period-end.","4.4"],
+["US GAAP","US generally accepted accounting principles; fixed rules (e.g. only dividends paid is financing on the CFS, LIFO allowed, no revaluation).","IFRS vs GAAP"],
+["Vertical common-size analysis","Each balance sheet item expressed as a % of total assets.","4.6"],
+["Weighted average cost","Inventory costing using the average cost of units available; allowed under IFRS.","4.3"],
+["Work-in-process","Partly finished goods in production.","4.3"],
+["Working capital","Current assets − Current liabilities.","4.2"]
+];
+
+/* -------------------------- PRACTICE QUESTIONS -------------------------- */
+const Q = {
+"ifrs-gaap":[
+["MCQ","Under IFRS, interest <b>paid</b> may be classified as: A) operating or investing; B) operating or financing; C) financing only.","<b>B.</b> Payments are a cost of capital → operating or financing. Interest/dividends <i>received</i> are the ones that can be investing."],
+["MCQ","Under US GAAP, dividends <b>received</b> are classified as: A) operating; B) investing; C) either, at the company's choice.","<b>A.</b> US GAAP allows no discretion; interest received, interest paid and dividends received are all operating."],
+["MCQ","Which classification of <b>dividends paid</b> is acceptable under both IFRS and US GAAP? A) Operating; B) Investing; C) Financing.","<b>C.</b> GAAP requires financing; IFRS allows operating or financing. Only financing works under both."],
+["MCQ","A company reports interest received as an investing cash flow. It is most likely reporting under: A) IFRS; B) US GAAP; C) either standard.","<b>A.</b> US GAAP requires interest received to be operating. Only IFRS permits investing."],
+["MCQ","Which statement is correct? A) IFRS permits LIFO; B) IFRS permits a liquidity-based balance sheet presentation when it is more reliable and relevant; C) US GAAP permits PPE to be carried under the revaluation model.","<b>B.</b> IFRS bans LIFO, and the revaluation model is an IFRS option. US GAAP uses the cost model."],
+["MCQ","SAP Group (Germany) and Apple (U.S.): which is true? A) SAP uses IFRS and titles its statement the Statement of Financial Position; B) Apple uses IFRS and titles it the Balance Sheet; C) both must present on a liquidity basis.","<b>A.</b> Apple uses US GAAP. Both use current/non-current classification."],
+["MCQ","A company issues a short-term note to buy inventory and long-term debt to buy equipment. How do IFRS and US GAAP compare? A) Same treatment; B) IFRS puts the inventory payment in investing; C) GAAP puts the short-term note in operating.","<b>A.</b> Slide 8: CFO falls by the inventory payment, CFF rises by both debt issues, equipment is investing, and the treatment is identical under US GAAP."]
+],
+"bs-basics":[
+["Recall","State the accounting equation and define each of its three elements formally.","A = L + E. Assets: resources controlled from past events with expected future economic benefits. Liabilities: obligations from past events expected to cause a future outflow of economic benefits. Equity: owners' residual interest in assets after deducting liabilities."],
+["Recall","What two conditions must be met for an item to be recognized on the balance sheet?","(1) It is probable that future economic benefits will flow to or from the entity, and (2) its cost or value can be measured reliably."],
+["Comprehension","Give four reasons book equity should not be treated as the market or intrinsic value of a company.","Mixed measurement (historical cost + fair value); even current values are only current at period-end; value depends on expected future cash flows and market conditions; reputation and management skill aren't recorded."],
+["Application","A firm has assets of $900,000 and equity of $350,000. What are its liabilities? If it borrows $100,000 cash, what happens to each element?","L = 900,000 − 350,000 = $550,000. Borrowing: assets ↑ $100k (cash) to $1,000,000, liabilities ↑ $100k to $650,000, equity unchanged at $350,000."]
+],
+"bs-format":[
+["Recall","Define current assets using the time rule from the slides.","Assets held primarily for trading, or expected to be sold, used up, or realized in cash within one year or one operating cycle after the reporting period, whichever is greater."],
+["Comprehension","Why might a company with large positive working capital still be criticized?","Excessive working capital means funds are sitting idle in cash, receivables or inventory instead of being invested more productively."],
+["Comprehension","When does IFRS permit a liquidity-based presentation, and who usually uses it?","When it provides more reliable and relevant information than a current/non-current split. Banks (e.g. HSBC) are typical users, since they list items in order of nearness to cash."],
+["Application","A whisky distiller ages inventory for 4 years. Can that inventory be classified as current? Explain.","Yes. The rule is one year or one operating cycle, whichever is greater. A 4-year operating cycle makes aging inventory a current asset."]
+],
+"bs-current":[
+["Recall","Which inventory cost methods does IFRS allow?","FIFO, weighted average cost, and specific identification (LIFO is not allowed)."],
+["Comprehension","Explain the difference between accrued expenses, deferred income and prepaid expenses, including which side of the balance sheet each sits on.","Accrued expenses (liability): expense recognized, cash not yet paid. Deferred income (liability): cash received, goods/services not yet delivered. Prepaid expenses (asset): cash paid in advance for an expense not yet incurred."],
+["Application","Inventory cost $50,000. Estimated selling price $55,000, costs to complete $3,000, selling costs $4,000. At what amount is it reported under IFRS?","NRV = 55,000 − 3,000 − 4,000 = $48,000. Lower of cost ($50,000) and NRV ($48,000) → report $48,000 (a $2,000 write-down)."],
+["Analysis","Sales grew 5% but accounts receivable grew 30%. What might this signal and what would you check?","Rising DSO may mean customers are paying slower or credit terms were loosened — a possible collection problem. Check the aging schedule, allowance for doubtful accounts, write-offs, and any change in credit policy."],
+["Recall","A company has a 2-month term deposit and T-bills it bought with 5 months to maturity. How is each classified?","2-month deposit → cash equivalent (original maturity ≤ 3 months). 5-month T-bills → marketable securities (current), not cash equivalents."]
+],
+"bs-noncurrent":[
+["Recall","What three conditions require a financial asset to be measured at amortized cost?","Cash flows occur on specified dates, consist solely of principal and interest, and the business model is to hold the asset to collect those cash flows (hold to maturity)."],
+["Application","Buyer pays $500M for a target whose identifiable assets have fair value $600M and liabilities (including contingent) $250M. Calculate goodwill.","Net identifiable assets = 600 − 250 = $350M. Goodwill = 500 − 350 = $150M."],
+["Comprehension","Distinguish accounting goodwill from economic goodwill.","Accounting goodwill follows accounting rules and is only recorded in an acquisition. Economic goodwill reflects the firm's economic performance, matters to investors, is reflected (in theory) in stock price, and usually isn't on the balance sheet."],
+["Comprehension","When may an intangible asset use the revaluation model, and which intangibles are amortized?","Revaluation only if there's an active market for the asset. Finite-life intangibles are amortized over their useful life; indefinite-life intangibles are not amortized."],
+["Application","A machine cost $100,000, salvage $20,000, 8-year life, used 4 years, straight-line. Find annual depreciation, accumulated depreciation, and carrying amount.","Annual = (100,000 − 20,000) ÷ 8 = $10,000. Accumulated = 4 × 10,000 = $40,000. Carrying = 100,000 − 40,000 = $60,000."]
+],
+"bs-equity":[
+["Recall","Define authorized, issued and outstanding shares.","Authorized: maximum the company may sell under its articles. Issued: shares actually sold to investors. Outstanding: issued minus treasury shares."],
+["Application","A company issues $5,000,000 of bonds at 98. What is the liability at issue and at maturity?","At issue: $4,900,000. The $100,000 discount is amortized over the bond's life, so the liability is $5,000,000 at maturity."],
+["Comprehension","How should preferred shares be classified?","Perpetual, non-redeemable preferred shares → equity. Preferred shares with mandatory redemption at a fixed amount on a future date → financial liabilities."],
+["Comprehension","What happens to equity and shares outstanding when a company buys back shares as treasury stock, and what if it later reissues them at a higher price?","Equity falls by the repurchase cost and shares outstanding fall. On reissue, no gain or loss is recognized on the income statement."],
+["Application","Beginning RE $50,000, net income $30,000, dividends $10,000. What is ending RE?","50,000 + 30,000 − 10,000 = $70,000."]
+],
+"bs-analysis":[
+["Recall","Give the formulas for the current, quick and cash ratios.","Current = CA ÷ CL. Quick = (Cash + Marketable securities + Receivables) ÷ CL. Cash = (Cash + Marketable securities) ÷ CL."],
+["Application","Cash $50k, marketable securities $30k, A/R $70k, inventory $150k; current liabilities $200k. Calculate current, quick and cash ratios.","CA = 300k. Current = 300 ÷ 200 = 1.50. Quick = (50+30+70) ÷ 200 = 0.75. Cash = (50+30) ÷ 200 = 0.40."],
+["Comprehension","Give three limitations of the current ratio.","It's a point-in-time snapshot; it ignores differences in nearness to cash among current assets (securities vs inventory); and it can be distorted by end-of-period financing or operating decisions."],
+["Analysis","In the Tamarack lab, buying the machine kept total assets at $575,000 but paying the dividend reduced them. Why the difference?","The machine purchase swaps one asset (cash) for another (equipment) — total assets don't change, though current assets fall. A dividend sends resources out to owners with nothing received, so assets and retained earnings both fall by $15,000."],
+["Analysis","Company C's common-size balance sheet shows equity at 1.5% and long-term bonds at 92.3% of assets. What does this say about solvency and leverage?","C is extremely leveraged and has low solvency — almost all assets are debt-financed, so there's very little equity cushion against losses and heavy repayment/interest obligations."]
+],
+"cf-classify":[
+["Recall","Under US GAAP, where are interest paid and dividends paid classified?","Interest paid → operating. Dividends paid → financing."],
+["Recall","Under IFRS, what are the options for interest received and dividends paid?","Interest received: operating or investing. Dividends paid: operating or financing."],
+["Application","Classify each: (a) purchase of a delivery truck, (b) repayment of a bank loan's principal, (c) cash paid to suppliers, (d) proceeds from selling a building, (e) issuing common shares for cash.","(a) Investing, (b) Financing, (c) Operating, (d) Investing, (e) Financing."],
+["Comprehension","How is the conversion of convertible bonds into common shares reported?","It's a non-cash transaction, so it's excluded from the cash flow statement and disclosed in a note or supplementary schedule."],
+["Comprehension","Why can a company with healthy net income still fail?","Net income is accrual-based. If sales are on credit and cash isn't collected (or cash is tied up in inventory), the company can run out of cash to pay bills despite reporting profits."]
+],
+"cf-methods":[
+["Recall","What three types of adjustments does the indirect method make to net income?","Non-cash items (e.g. depreciation), non-operating items (e.g. gains/losses on asset sales), and net changes in operating working capital accounts."],
+["Comprehension","Give one argument for each method.","Direct: shows the specific sources and uses of operating cash, which analysts prefer. Indirect: shows why net income and operating cash flow differ (reconciliation)."],
+["Application","Beginning A/R $957, revenue $23,598, ending A/R $1,012. How much cash was collected?","957 + 23,598 − 1,012 = $23,543."]
+],
+"cf-direct":[
+["Application","Revenue $80M; accounts receivable increased $5M. Cash received from customers?","80 − 5 = $75M."],
+["Application","COGS $60M; inventory increased $4M; accounts payable increased $3M. Cash paid to suppliers?","Purchases = 60 + 4 = $64M. Cash paid = 64 − 3 = $61M."],
+["Application","Interest expense $246; interest payable decreased $12. Cash paid for interest?","246 + 12 = $258."],
+["Comprehension","Why does an increase in prepaid expenses increase cash paid for other operating expenses?","More cash was paid out than was expensed — the extra went into the prepaid asset, so cash paid exceeds the expense."]
+],
+"cf-invfin":[
+["Application","Equipment: beginning $200, purchases $50, ending $220. Accumulated depreciation: beginning $80, depreciation expense $20, ending $90. A $5 loss was recorded on the sale. Cash received?","Cost sold = 200 + 50 − 220 = 30. Acc. dep. sold = 80 + 20 − 90 = 10. BV = 20. Cash = 20 − 5 loss = $15."],
+["Application","Beginning RE $400, net income $120, ending RE $470. Dividends paid?","400 + 120 − 470 = $50."],
+["Application","Net income $100, depreciation $20, gain on sale $10, A/R increase $15, A/P increase $8, inventory decrease $5. Operating cash flow (indirect)?","100 + 20 − 10 − 15 + 8 + 5 = $108."],
+["Comprehension","Why is a gain on sale of equipment subtracted in the indirect method?","It's a non-operating item already in net income, and the full cash proceeds are reported in investing. Leaving it in CFO would double-count it."]
+],
+"cf-analysis":[
+["Recall","For a mature company, what should be the primary source of cash?","Operating activities."],
+["Comprehension","Why is it normal for a mature company's operating cash flow to exceed net income?","Net income is reduced by non-cash expenses like depreciation and amortization that don't use cash, so CFO is typically higher."],
+["Analysis","A company reports rising net income but falling, volatile CFO, and borrows every year to fund capex and dividends. What concerns would you raise?","Possible poor earnings quality (aggressive accounting); dependence on debt that isn't sustainable; dividends and investment not funded by operations; need to check when debt repayment is due and why CFO is weak (e.g. growing receivables/inventory)."]
+]};
+
+/* -------------------------- RENDER -------------------------- */
+const kt = s => s.replace(/<b>\[\[(.+?)\]\]<\/b>/g,'<span class="key-term">$1</span>').replace(/\[\[(.+?)\]\]/g,'<span class="key-term">$1</span>');
+function tree(n,lvl){
+  const [label,kids]=n; const has=kids&&kids.length;
+  return `<li class="${has?'':'leaf'} ${lvl<1?'open lvl0':''}"><span class="node"><span class="caret">▶</span>${label}</span>${has?'<ul>'+kids.map(k=>tree(k,lvl+1)).join('')+'</ul>':''}</li>`;
+}
+const nav=document.getElementById('nav'), main=document.getElementById('main');
+let html='', groups={};
+S.forEach((s,i)=>{
+  (groups[s.ch]=groups[s.ch]||[]).push(s);
+  html+=`<section class="section" id="${s.id}">
+  <div class="kicker">${s.kick||(s.ch==="Ch 4"?"Chapter 4 · Understanding Balance Sheets":"Chapter 5 · Understanding Cash Flow Statements (slides 1–27)")}</div>
+  <h2>${s.title}</h2>
+  <div class="outline"><div class="block-title">Concept Outline</div><ul>${tree(s.outline,0)}</ul></div>
+  <div class="cornell"><div class="cues"><div class="block-title">Cue Questions</div><ol>${s.cues.map(c=>`<li>${c}</li>`).join('')}</ol></div>
+  <div class="notes"><div class="block-title">Notes</div>${kt(s.notes)}</div></div>
+  <div class="summary"><div class="block-title">Section Summary</div><p>${s.summary}</p></div>
+  </section>`;
+});
+// Glossary
+const sorted=[...G].sort((a,b)=>a[0].localeCompare(b[0]));
+let gl='',last='';
+sorted.forEach(g=>{const L=g[0][0].toUpperCase(); if(L!==last){gl+=`<div class="letter">${L}</div>`;last=L;}
+  gl+=`<div class="card" data-t="${(g[0]+' '+g[1]).toLowerCase()}"><h4>${g[0]}</h4><p>${g[1]}</p><span class="src">${/^\d/.test(g[2])?"Section ":""}${g[2]}</span></div>`;});
+html+=`<section class="section" id="glossary"><div class="kicker">Reference</div><h2>Glossary (${G.length} terms)</h2>
+<input class="gsearch" id="gs" placeholder="Search terms…"><div class="gloss" id="gl">${gl}</div></section>`;
+// Practice
+let total=0, qh='';
+S.forEach(s=>{const qs=Q[s.id]||[]; qh+=`<div class="qgroup"><h3>${s.title}</h3>`;
+  qs.forEach(q=>{const id='q'+(total++); qh+=`<div class="q" id="${id}"><div class="qhead"><input type="checkbox" onchange="tick(this)"><div><span class="qtype">${q[0]}</span>${q[1]}</div></div>
+  <button class="qbtn" onclick="tog(this)">Show Answer</button><div class="ans"><div class="ansin">${q[2]}</div></div></div>`;});
+  qh+='</div>';});
+html+=`<section class="section" id="practice"><div class="kicker">Self-test</div><h2>Practice Questions</h2>
+<div class="progress"><b id="pc">0 / ${total}</b><div class="bar"><div id="pb"></div></div><span style="font-size:13px;color:var(--muted)">tick when you've got it</span></div>${qh}</section>`;
+main.innerHTML=html;
+// Nav
+Object.entries(groups).forEach(([ch,arr])=>{
+  nav.insertAdjacentHTML('beforeend',`<div class="chgroup"><span class="chlabel">${ch}</span>${arr.map(s=>`<button class="tab" data-id="${s.id}">${s.tab}</button>`).join('')}</div>`);
+});
+nav.insertAdjacentHTML('beforeend',`<div class="chgroup"><button class="tab" data-id="glossary">Glossary</button><button class="tab" data-id="practice">Practice Qs</button></div>`);
+function show(id){
+  document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.id===id));
+  const a=document.querySelector(`.tab[data-id="${id}"]`); a&&a.scrollIntoView({inline:'center',block:'nearest'});
+  window.scrollTo({top:0,behavior:'instant'}); history.replaceState(null,'','#'+id);
+}
+nav.addEventListener('click',e=>{const t=e.target.closest('.tab'); if(t) show(t.dataset.id);});
+show((location.hash||'').slice(1) && document.getElementById(location.hash.slice(1)) ? location.hash.slice(1) : S[0].id);
+// Outline toggles
+main.addEventListener('click',e=>{const n=e.target.closest('.node'); if(n){const li=n.parentElement; if(!li.classList.contains('leaf')) li.classList.toggle('open');}});
+// Glossary search
+document.getElementById('gs').addEventListener('input',e=>{const v=e.target.value.toLowerCase();
+  document.querySelectorAll('#gl .card').forEach(c=>c.style.display=c.dataset.t.includes(v)?'':'none');
+  document.querySelectorAll('#gl .letter').forEach(l=>l.style.display=v?'none':'');});
+// Practice
+function tog(b){const a=b.nextElementSibling; const on=a.classList.toggle('show'); b.textContent=on?'Hide Answer':'Show Answer';}
+function tick(cb){cb.closest('.q').classList.toggle('done',cb.checked);
+  const n=document.querySelectorAll('.q input:checked').length; document.getElementById('pc').textContent=n+' / '+total;
+  document.getElementById('pb').style.width=(100*n/total)+'%';}
+// Top button
+const tb=document.getElementById('top'); window.addEventListener('scroll',()=>tb.classList.toggle('show',scrollY>200));
+</script>
+</body>
+</html>
