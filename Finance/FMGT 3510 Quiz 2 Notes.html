@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMGT 3510 Quiz 2 Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#FAF8F3; --fg:#1C1C2E; --muted:#5b5f66; --accent:#2D6A4F; --accent-soft:rgba(45,106,79,.10);
+  --cue:#EEF2F7; --card:#ffffff; --line:#dcdcd6; --warn:#8a5a00; --warn-bg:#fff4dc; --good:#2d7a4b; --bad:#a33a3a;
+  --f-display:"Lora",Georgia,serif; --f-body:"Source Sans 3","Source Sans Pro",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141817; --fg:#e7e6df; --muted:#a3a7a2; --accent:#74c49c; --accent-soft:rgba(116,196,156,.12);
+  --cue:#1d2524; --card:#1b201f; --line:#2f3836; --warn:#f0c26a; --warn-bg:#2b2516; --good:#74c49c; --bad:#e58a8a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141817; --fg:#e7e6df; --muted:#a3a7a2; --accent:#74c49c; --accent-soft:rgba(116,196,156,.12);
+  --cue:#1d2524; --card:#1b201f; --line:#2f3836; --warn:#f0c26a; --warn-bg:#2b2516; --good:#74c49c; --bad:#e58a8a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding-inline:16px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:12px 4px}
+.brand h1{font-family:var(--f-display);font-size:1.3rem;margin:0}
+.brand span{color:var(--muted);font-size:.9rem}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-block:6px 10px}
+nav.tabs button{flex:0 0 auto;font:600 .86rem var(--f-body);border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+main{padding-block:24px 80px}
+section.page{display:none} section.page.on{display:block}
+h2{font-family:var(--f-display);font-size:1.7rem;margin:0 0 4px}
+h3{font-family:var(--f-display);font-size:1.2rem;margin:28px 0 8px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.cornell{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0;background:var(--card)}
+.cornell>div{padding:12px 16px;border-top:1px solid var(--line)}
+.cornell>div:nth-child(-n+2){border-top:0}
+.cornell .q{background:var(--cue);font-weight:600;font-size:.95rem}
+@media (max-width:640px){.cornell{grid-template-columns:1fr}.cornell .q{border-top:1px solid var(--line)}}
+.formula{font-family:var(--f-mono);background:var(--accent-soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:6px;overflow-x:auto;white-space:pre;font-size:.9rem;margin:10px 0}
+.trap{background:var(--warn-bg);color:var(--fg);border-left:3px solid var(--warn);padding:10px 14px;border-radius:6px;margin:12px 0}
+.trap b:first-child{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:10px 0}
+.tbl{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--cue)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.summary{border-top:2px solid var(--accent);margin-top:28px;padding-top:10px}
+ul{padding-left:1.2rem} li{margin:3px 0}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.mcq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.mcq p{margin:0 0 8px;font-weight:600}
+.mcq .opts button{display:block;width:100%;text-align:left;font:inherit;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;margin:5px 0;cursor:pointer}
+.mcq .opts button.right{border-color:var(--good);background:rgba(45,122,75,.12)}
+.mcq .opts button.wrong{border-color:var(--bad);background:rgba(163,58,58,.10)}
+.mcq .why{display:none;margin-top:8px;color:var(--muted);font-size:.95rem}
+.mcq.done .why{display:block}
+.score{font-weight:700;color:var(--accent)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 8px;margin-right:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>FMGT 3510 Quiz 2 Notes</h1><span>Ch 17 (slides 16–35) · Ch 18 · Ch 5 (slides 1–10) · Quiz Tue Nov 17, 2026</span></div>
+  <nav class="tabs" role="tablist"></nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- ============ PLAN ============ -->
+<section class="page" data-tab="Study plan">
+<h2>How to study this</h2>
+<p class="sub">The quiz is tomorrow: 40 minutes, multiple choice, theory and calculations. This plan fits in one evening and a short morning review.</p>
+
+<h3>The strategy</h3>
+<div class="card">
+<ol>
+<li><b>Calculations come first.</b> There are only about 8 calculation types on this quiz. Each one follows a fixed recipe, so knowing them is the most reliable way to earn marks. Learn each recipe until you can work it with the slide closed.</li>
+<li><b>Learn theory as contrasts.</b> MC theory questions usually test one distinction: pledging vs factoring, committed vs uncommitted, cash budget vs income statement, positive vs negative covenants, PoW vs PoS. Learn the pairs, not paragraphs.</li>
+<li><b>Practice with your calculator.</b> Rework every slide example on your BA II Plus or 10bII+. On the quiz you'll lose time to keystrokes, not to concepts.</li>
+<li><b>Finish with retrieval.</b> Do the Practice MCQs tab cold, then re-study only what you missed.</li>
+</ol>
+</div>
+
+<h3>Tonight (Mon Nov 16), about 4 hours</h3>
+<div class="tbl"><table>
+<tr><th>Block</th><th>Time</th><th>Do this</th></tr>
+<tr><td>1</td><td>40 min</td><td><b>Ch 5 AFN and SSG.</b> Read the tab, then rework Tyner's AFN = 245 and g* = 16.8% from a blank page. These are high-yield and quick.</td></tr>
+<tr><td>2</td><td>50 min</td><td><b>Ch 17 financing costs.</b> Trade credit APR/EAR (days 30, 35, 45), add-on annual vs quarterly, discount basis, factoring. Do all 6 examples on the calculator.</td></tr>
+<tr><td>3</td><td>30 min</td><td><b>Ch 17 cash budget.</b> Recompute one month of collections, purchases, and the loan requirement from the spreadsheet (e.g., August).</td></tr>
+<tr><td>—</td><td>10 min</td><td>Break</td></tr>
+<tr><td>4</td><td>45 min</td><td><b>Ch 18.</b> Float math, DSO, the aging schedule, inventory turnover cash release, then the Monroe credit-policy table (the hardest calculation, so do it twice).</td></tr>
+<tr><td>5</td><td>30 min</td><td><b>Theory sweep.</b> Read every "Trap" box and the Ch 17/18 theory sections. Say each contrast out loud.</td></tr>
+<tr><td>6</td><td>30 min</td><td><b>Practice MCQs, closed book.</b> Mark wrong answers and reread those sections only.</td></tr>
+</table></div>
+
+<h3>Tomorrow morning, 30–45 min</h3>
+<div class="card"><ul>
+<li>Rework the answers you got wrong last night.</li>
+<li>Review the Formula sheet tab. Your official sheet has trade-credit APR/EAR and EAR, but <b>it does not have AFN, SSG, float, or the factoring setup</b>, so memorize those.</li>
+<li>Set your calculator: P/Y = 1, C/Y = 1, 4 decimals. Clear TVM before each question.</li>
+</ul></div>
+
+<h3>During the quiz</h3>
+<div class="card"><ul>
+<li>40 minutes is roughly 1.5–2 min per question. Do the theory questions first for quick marks, then the calculations.</li>
+<li>For financing costs, check whether the question asks for <b>APR</b> or <b>EAR</b>. Both answers will be among the options.</li>
+<li>For AFN, check whether fixed assets are at <b>full capacity</b>. If they aren't, they leave A*.</li>
+</ul></div>
+</section>
+
+<!-- ============ CASH BUDGET ============ -->
+<section class="page" data-tab="17 · Cash budget">
+<h2>Cash budget</h2>
+<p class="sub">Ch 17, slides 16–19. The main tool for short-term financial planning: it shows <b>when</b> you'll need to borrow and when you'll have surplus cash.</p>
+
+<div class="cornell">
+<div class="q">Cash inflows</div><div>Collections of cash sales and A/R · sale of capital assets · issuing new debt/equity</div>
+<div class="q">Cash outflows</div><div>Paying A/P · wages, taxes, other cash expenses · capex · long-term financing payments: <b>dividends, interest, debt principal</b></div>
+<div class="q">vs Income statement</div><div>
+<ul>
+<li>The IS records <b>sales</b>, not cash <b>collected</b>.</li>
+<li>The IS <b>accrues</b> expenses (matching principle). For example, tax expense is matched to income, but the cash tax payment comes later.</li>
+<li>The IS includes <b>depreciation</b>, which is not cash, and does <b>not</b> show capex.</li>
+<li>The IS expenses materials when goods are <b>sold</b>, not when materials are <b>paid for</b>.</li>
+</ul></div>
+<div class="q">vs Free cash flow</div><div>The cash budget <b>includes payments to investors</b> (dividends, interest). FCF shows what is <b>available</b> to pay investors, which is why FCF is used to <b>value</b> a business.</div>
+</div>
+
+<h3>The lecture example's assumptions</h3>
+<div class="card"><ul>
+<li>Collections: <b>20%</b> in the month of sale (customers take a <b>2% discount</b>), <b>70%</b> the next month, <b>10%</b> two months later</li>
+<li>Purchases = <b>70% of next month's</b> sales, paid in full the <b>month after</b> purchase</li>
+<li>$400k of equipment bought in October. Minimum cash balance is <b>$10k</b>.</li>
+</ul></div>
+
+<h3>The recipe, worked for August ($000s)</h3>
+<p>Sales: June 250, July 300, Aug 400, Sep 500</p>
+<div class="formula">Collections (Aug)
+  same month:  400 × 0.20 × (1 − 0.02) =  78.4
+  1 month ago: 300 × 0.70              = 210.0
+  2 months ago: 250 × 0.10             =  25.0
+                                total  = 313.4
+
+Payment for purchases (Aug) = July's purchases = 70% × Aug sales = 0.70 × 400 = 280
+
+Total payments (Aug) = 280 + wages 40 + other 15 = 335
+Net cash flow       = 313.4 − 335 = −21.6
+
+Loan requirement
+  Beginning cash 13.8 + net flow (−21.6) = −7.8
+  Need to reach the minimum 10  →  borrow 10 − (−7.8) = 17.8
+  Ending cash = 10.0</div>
+<div class="tbl"><table>
+<tr><th>Month</th><th class="n">Begin cash</th><th class="n">Net flow</th><th class="n">Before debt</th><th class="n">Borrow (repay)</th><th class="n">End cash</th><th class="n">ST debt balance</th></tr>
+<tr><td>Jul</td><td class="n">10.0</td><td class="n">3.8</td><td class="n">13.8</td><td class="n">0</td><td class="n">13.8</td><td class="n">0</td></tr>
+<tr><td>Aug</td><td class="n">13.8</td><td class="n">−21.6</td><td class="n">−7.8</td><td class="n">17.8</td><td class="n">10.0</td><td class="n">17.8</td></tr>
+<tr><td>Sep</td><td class="n">10.0</td><td class="n">−42.0</td><td class="n">−32.0</td><td class="n">42.0</td><td class="n">10.0</td><td class="n">59.8</td></tr>
+<tr><td>Oct</td><td class="n">10.0</td><td class="n">−241.4</td><td class="n">−231.4</td><td class="n">241.4</td><td class="n">10.0</td><td class="n">301.2</td></tr>
+<tr><td>Nov</td><td class="n">10.0</td><td class="n">129.0</td><td class="n">139.0</td><td class="n">(129.0)</td><td class="n">10.0</td><td class="n">172.2</td></tr>
+<tr><td>Dec</td><td class="n">10.0</td><td class="n">49.2</td><td class="n">59.2</td><td class="n">(49.2)</td><td class="n">10.0</td><td class="n">123.0</td></tr>
+</table></div>
+<p>The peak borrowing need is <b>$301.2k in October</b>, the equipment month. Over July–December the firm earns NI of 255 but has a net cash flow of −123. This is the cash budget vs income statement difference in numbers.</p>
+
+<div class="trap"><b>Traps:</b> Apply the 2% discount <b>only</b> to the same-month 20%. A payment this month is for <b>last month's</b> purchase, which was based on <b>this month's</b> sales. Surplus cash first <b>repays</b> short-term debt before cash rises above the minimum.</div>
+</section>
+
+<!-- ============ ST FINANCING ============ -->
+<section class="page" data-tab="17 · ST financing">
+<h2>Short-term financing</h2>
+<p class="sub">Ch 17, slides 20–27. The types, their features, and how to compare them.</p>
+
+<div class="cornell">
+<div class="q">Advantages of ST financing</div><div>Faster and easier to get · suited to <b>temporary/seasonal</b> NOWC needs · no long-term lock-in of amount or rate · <b>fewer covenants</b> than LT debt · usually <b>cheaper</b></div>
+<div class="q">Disadvantages</div><div><b>Volatile interest cost</b> · <b>rollover risk</b>: no long-term commitment, so the lender may not renew</div>
+<div class="q">4 types</div><div>Trade credit · short-term bank loan · line of credit · money market (commercial paper, bankers' acceptances)</div>
+</div>
+
+<h3>1. Trade credit (accounts payable)</h3>
+<div class="card"><ul>
+<li>The <b>most common</b> form of ST financing and easy to get.</li>
+<li><b>Spontaneous</b>: it grows and shrinks with sales.</li>
+<li>"<b>2/10, net 30</b>" means a 2% discount if you pay within 10 days, otherwise the full amount is due on day 30.</li>
+<li>The <b>cost of trade credit is the cost of NOT taking the discount</b>. You pay 2% to keep the money for 20 more days (30 − 10).</li>
+</ul></div>
+<p>The formulas are on the "Financing costs" tab.</p>
+
+<h3>2. Short-term bank loan</h3>
+<div class="card"><ul>
+<li>The <b>main source of non-spontaneous</b> financing. You apply and negotiate a loan agreement.</li>
+<li>Maturity of <b>1 year or less</b>. The rate and conditions (length, covenants, collateral) depend on the firm's <b>default risk</b>.</li>
+<li>The bank analyzes past and pro forma statements, focusing on ratios like <b>CR, QR, TIE, DR, D/E, EBITDA coverage</b>.</li>
+<li>The rate is usually <b>floating</b>, tied to <b>prime</b> or a market rate. <b>LIBOR ended in 2021</b> and was replaced by central-bank rates based on real transactions: <b>CORRA</b> (Canada) and <b>SOFR</b> (US).</li>
+<li>Can be interest-only or amortized.</li>
+<li><b>Collateral</b>: A/R, inventory, or a <b>personal guarantee</b> (common for small and medium firms).</li>
+<li><b>Covenants</b>: a <b>positive</b> covenant is a promise to do something (e.g., keep CR &gt; 1.8×). A <b>negative</b> covenant is a promise not to do something (e.g., payout ratio can't exceed 30%, limits on capex).</li>
+</ul>
+<p style="margin:6px 0 0;color:var(--muted);font-size:.9rem">Rates from the slide (Oct 26, 2026): Prime 4.45% · Overnight 2.25% · CORRA 2.25% · SOFR 3.92% · 10-yr Canada 3.85% · 10-yr US 5.14%</p></div>
+
+<h3>3. Line of credit</h3>
+<div class="card"><ul>
+<li>Usually a <b>1-year</b> agreement with a <b>maximum</b>. You can borrow any amount up to it. Designed for <b>seasonal</b> working capital.</li>
+<li>Rate = <b>reference rate + spread</b> (e.g., prime + 0.5%). The spread reflects default risk.</li>
+<li>The bank also charges a <b>fee</b> (e.g., 0.5% of the amount used, sometimes of the amount unused). <b>There is no fee if the line is uncommitted.</b></li>
+<li><b>Committed</b>: the bank <b>cannot refuse</b> to lend during the contract. <b>Uncommitted</b>: the bank <b>can refuse</b>, e.g., if default risk rises.</li>
+<li><b>Revolving</b> line of credit: usually <b>3–4 years</b>, more stable, lower rollover risk. It's riskier for the bank, so it comes with <b>specific covenants</b> (e.g., minimum QR).</li>
+</ul></div>
+
+<h3>4. Money market</h3>
+<div class="card"><ul>
+<li>Only for <b>large firms with excellent credit</b>. They borrow directly by issuing ST securities.</li>
+<li><b>Commercial paper</b>: 30–365 days, denominations of $100k and up, usually <b>backed by a bank line of credit</b>, usually <b>cheaper than bank loans</b>.</li>
+<li><b>Bankers' acceptance</b>: a variant of CP where, for a fee, a <b>bank guarantees</b> principal and interest. Usually on a <b>discount basis</b>. Example: Firm A owes supplier B $300k in 30 days, A issues a promissory note, and the bank guarantees payment.</li>
+<li>Disadvantage: the market can <b>dry up</b>, as in the 2008 credit crisis, when you need to roll over. Rates are also volatile.</li>
+</ul></div>
+
+<div class="trap"><b>Traps:</b> Trade credit is <b>spontaneous</b>. Bank loans are <b>non-spontaneous</b>. Fees apply to <b>committed</b> lines only. Bankers' acceptances are <b>bank-guaranteed</b>, while CP is <b>backed</b> by a line of credit.</div>
+</section>
+
+<!-- ============ FINANCING COSTS ============ -->
+<section class="page" data-tab="17 · Financing costs">
+<h2>Calculating financing costs</h2>
+<p class="sub">Ch 17, slides 21–23 and 28–31. The general method: lay out the loan's cash flows, find the IRR (the periodic rate), then convert it to an EAR. Include fees, timing, and compensating balances. The lender's pre-tax return equals the borrower's pre-tax cost.</p>
+
+<h3>Trade credit cost</h3>
+<div class="formula">APR = [Disc% / (100% − Disc%)] × [365 / (Days credit − Discount period)]
+
+EAR = [1 + Disc% / (100 − Disc%)]^(365 / (Days credit − Discount period)) − 1</div>
+<div class="tbl"><table>
+<tr><th>2/10, net 30. You pay on…</th><th>Days of extra credit</th><th class="n">APR</th><th class="n">EAR</th></tr>
+<tr><td>Day 30</td><td>20</td><td class="n">37.2%</td><td class="n">44.6%</td></tr>
+<tr><td>Day 35 (late)</td><td>25</td><td class="n">29.8%</td><td class="n">34.3%</td></tr>
+<tr><td>Day 45 (late)</td><td>35</td><td class="n">21.3%</td><td class="n">23.5%</td></tr>
+</table></div>
+<p>Paying later ("stretching" payables) <b>lowers</b> the cost because you get more days for the same 2%. Use the day you <b>actually pay</b> as "days credit".</p>
+
+<h3>Bank loan quoted at 12% APR on $10,000 for 1 year</h3>
+<div class="tbl"><table>
+<tr><th>Case</th><th>Cash flows</th><th>Calculator</th><th class="n">EAR</th></tr>
+<tr><td><b>Add-on, interest paid annually</b> (Ex 4)</td><td>+10,000 today · −11,200 at year end</td><td>N=1, PV=10,000, PMT=0, FV=−11,200 → I/Y</td><td class="n">12.00%</td></tr>
+<tr><td><b>Add-on, interest paid quarterly</b> (Ex 5)</td><td>+10,000 · −300 each quarter · −10,000 at end</td><td>P/Y=4: N=4, PV=10,000, PMT=−300, FV=−10,000 → I/Y gives the EAR. Or (1.03)^4 − 1</td><td class="n">12.55%</td></tr>
+<tr><td><b>Discount basis</b> (Ex 6): interest deducted up front, used for CP and T-bills</td><td>+8,800 today · −10,000 at end</td><td>N=1, PV=8,800, FV=−10,000 → I/Y</td><td class="n">13.64%</td></tr>
+</table></div>
+<p>Rule: <b>the more frequently interest is paid (or the earlier it's paid), the higher the effective cost.</b> For a discount loan, the shortcut is <code>interest / (principal − interest)</code> = 1,200 / 8,800.</p>
+<p><b>Compensating balance</b>: the bank makes you keep part of the loan in a non-interest account. You pay interest on the full amount but can only use part of it, so the effective cost goes up. Usable funds = loan − compensating balance (− interest, if on a discount basis).</p>
+
+<h3>Factoring cost (Ex 7)</h3>
+<p>Fee 2.5% of A/R, interest 9% APR, 5% deposit, on 1-month A/R of $10,000:</p>
+<div class="formula">Time 0 (you receive):
+   10,000
+   −  500  deposit  (5% × 10,000)
+   −   75  interest (10,000 × 0.09/12)
+   −  250  fee      (2.5% × 10,000)
+   = 9,175
+
+Month 1 (effectively you give up): −10,000 A/R + 500 deposit returned = −9,500
+
+Monthly rate = 9,500 / 9,175 − 1 = 3.542%      (N=1, PV=9,175, FV=−9,500)
+EAR = (1.03542)^12 − 1 = 51.8%</div>
+
+<div class="trap"><b>Traps:</b> Check whether the question wants APR or EAR. For trade credit with <b>P/Y=1</b> on the calculator, I/Y is the <b>periodic</b> rate and you must annualize it yourself. In the factoring setup, the deposit is <b>returned</b> at the end, so it nets against the $10,000.</div>
+</section>
+
+<!-- ============ SECURED ============ -->
+<section class="page" data-tab="17 · Secured financing">
+<h2>Secured short-term financing</h2>
+<p class="sub">Ch 17, slides 32–35. Most operating loans are secured by the borrower's assets.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Pledging A/R</th><th>Factoring A/R</th><th>Inventory financing</th></tr>
+<tr><td>What happens</td><td>A/R are <b>pledged as security</b> for a loan</td><td>A/R are <b>sold</b> to a factor</td><td>Inventory is assigned as security</td></tr>
+<tr><td>Who collects</td><td><b>Borrower</b></td><td><b>Factor</b> (the firm can save on credit and collection costs)</td><td>—</td></tr>
+<tr><td>Loan size</td><td>Margin of about <b>75%</b> of current A/R</td><td>A/R less fee, interest, and deposit</td><td>Margin of about <b>50%</b>, lower than for A/R</td></tr>
+<tr><td>Cost</td><td>Interest</td><td><b>Fee</b> for collection and credit risk, plus <b>interest</b> on funds advanced before collection</td><td>Interest</td></tr>
+<tr><td>Recourse</td><td><b>With recourse</b>: if A/R go bad, you still repay</td><td><b>Normally with recourse</b>: if the client doesn't pay, the firm pays the factor</td><td>—</td></tr>
+</table></div>
+<h3>Forms of inventory charge</h3>
+<div class="card"><ul>
+<li><b>Blanket lien</b>: covers <b>all</b> inventory</li>
+<li><b>Trust receipts</b>: specific, high-value, identifiable items (e.g., <b>automobiles</b>)</li>
+<li><b>Warehouse receipt</b>: goods are held in a <b>third-party public warehouse</b> or a <b>field warehouse</b> on the borrower's premises but segregated</li>
+</ul></div>
+<div class="trap"><b>Trap:</b> Pledging means you collect, factoring means the factor collects. Both are normally <b>with recourse</b> in these slides. The inventory margin (50%) is <b>lower</b> than the A/R margin (75%) because inventory is less liquid.</div>
+</section>
+
+<!-- ============ CH18 CASH ============ -->
+<section class="page" data-tab="18 · Cash & float">
+<h2>Current asset management: cash</h2>
+<p class="sub">Ch 18, slides 1–6. The goal is the optimal NOWC, a trade-off between the cost of holding too much and the risk of holding too little.</p>
+<div class="formula">NOWC = OCA − OCL = (Cash + Inventory + A/R) − (A/P + Accruals)</div>
+<p>Cash is a <b>non-earning asset</b> that must be financed with costly capital, so hold only what you need.</p>
+<div class="cornell">
+<div class="q">4 reasons to hold cash</div><div>
+<b>Transactions</b>: routine payments and collections<br>
+<b>Precautionary</b>: buffer for unexpected swings<br>
+<b>Compensating balances</b>: required by the bank in a non-interest account<br>
+<b>Trade discounts</b>: lets you take early-payment discounts</div>
+<div class="q">Cash management techniques</div><div>
+<b>Synchronize cash flows</b>: match the timing of inflows and outflows, and ideally pay A/P <i>after</i> collecting A/R.<br>
+<b>Speed up cheque clearing</b> (the "cheque is in the mail" problem).<br>
+<b>Manage float.</b></div>
+<div class="q">Float</div><div>The difference between the cash balance in the <b>firm's books</b> and the balance at the <b>bank</b>.<br>
+<b>Disbursement float</b>: you wrote a cheque and the books are down, but the bank still has the cash until it clears. This is <b>good for you</b>.<br>
+<b>Collection float</b>: you received a cheque and the books are up, but the bank isn't up yet. This is <b>bad for you</b>.</div>
+<div class="q">Causes of float</div><div><b>Mail</b> float · <b>processing</b> float · <b>clearing</b> float</div>
+<div class="q">Reducing float</div><div><b>Lockboxes</b>: cheques go to regional PO boxes and the bank processes them · <b>EFT</b>. Cheques are still about <b>28% of the value</b> of Canadian payments, so float still matters.</div>
+</div>
+<h3>Float example (Ex 1)</h3>
+<div class="formula">Writes $5,000/day, takes 6 days to clear  → disbursement float = 6 × 5,000 = 30,000
+Receives $5,000/day, takes 4 days to clear → collection float   = 4 × 5,000 = 20,000
+Net float = disbursement − collection = 30,000 − 20,000 = +$10,000</div>
+<p>A positive net float means the bank shows $10,000 <b>more</b> than the firm's books.</p>
+</section>
+
+<!-- ============ CH18 TECH + STI ============ -->
+<section class="page" data-tab="18 · Blockchain, AI, STI">
+<h2>Blockchain, AI and short-term investments</h2>
+<p class="sub">Ch 18, slides 7–10. This section is theory only, so expect definition-style MC questions.</p>
+<div class="cornell">
+<div class="q">Blockchain</div><div>A <b>distributed ledger technology</b> (DLT): a decentralized database of transactions. It's <b>peer-to-peer</b>, and a network of <b>nodes</b> validates transactions through a <b>consensus mechanism</b>. Encryption makes it impossible to alter data without alerting the whole network. Every node keeps the single true version. The main risk for users is <b>losing the password</b> to your e-wallet.</div>
+<div class="q">Proof-of-Work vs Proof-of-Stake</div><div><b>PoW</b>: nodes solve complex math problems to validate (e.g., <b>Bitcoin</b>).<br><b>PoS</b>: validators <b>pledge collateral</b> and are rewarded with newly created coins (e.g., <b>Ethereum/Ether</b>).</div>
+<div class="q">Permissionless vs permissioned</div><div><b>Permissionless</b> (public): no central administrator (Bitcoin, Ether). <b>Permissioned</b>: a private network, e.g., one created by a firm.</div>
+<div class="q">Smart contracts</div><div>Execute <b>automatically</b> when conditions are met. Example: a private supply-chain blockchain covering procurement, shipping, inventory, and automatic A/P payment. Financial statements could even be produced in real time.</div>
+<div class="q">Crypto facts</div><div>BTC + ETH = <b>61%</b> of about USD 27 trillion in crypto transactions (2024–25, McKinsey). <b>Stablecoin</b> = pegged to the USD (e.g., Tether). <b>CBDC</b> = a central bank's own digital currency.</div>
+<div class="q">AI in finance</div><div>Payment patterns and cash optimization · risk management · <b>fraud detection</b> (audit) · credit decisions · advice and trading. Likely results: lower labour cost, <b>less float, fraud and errors</b>. <b>But</b> AI raises issues of <b>TRUST, PRIVACY, CONTROL and SOVEREIGNTY</b>.</div>
+<div class="q">Short-term investments (marketable securities)</div><div>Low-risk, low-yield, liquid investments (e.g., T-bills). They earn a small return until the cash is needed for <b>(i) precautionary</b> needs or <b>(ii) speculative</b> opportunities.</div>
+<div class="q">Cash equivalent vs STI</div><div><b>Cash equivalent</b>: debt securities with <b>&lt; 3 months</b> to maturity. <b>STI</b>: <b>&gt; 3 months</b> to maturity. Both are liquid.</div>
+</div>
+</section>
+
+<!-- ============ CH18 AR ============ -->
+<section class="page" data-tab="18 · Receivables">
+<h2>Accounts receivable management</h2>
+<p class="sub">Ch 18, slides 11–16. Credit increases sales, but it also creates direct and indirect costs.</p>
+<div class="cornell">
+<div class="q">Credit policy: 4 variables</div><div>
+<b>Credit period</b>: e.g., net 30<br>
+<b>Discounts</b>: e.g., 2/10 net 30<br>
+<b>Credit standards</b>: how strong a customer must be to get credit<br>
+<b>Collection policy</b>: how slow payers are handled</div>
+<div class="q">A/R balance</div><div>Determined by the <b>volume of credit sales × the average time to collect</b>. Example: $1,000/day × 10 days = $10,000.</div>
+<div class="q">Monitoring</div><div>Watch <b>DSO</b> (= ACP = A/R ÷ (Sales/365)). Compare it with the firm's <b>credit period</b> and the <b>industry average</b>. Low-quality A/R come from pushing sales to weak customers.</div>
+<div class="q">Aging schedule</div><div>A <b>better, more detailed</b> tool than DSO. It breaks A/R down by age. Two firms with the <b>same total A/R and the same terms</b> can have very different quality: Coltrane has 100% of A/R ≤ 30 days, while Mozart has 27% older than 30 days.</div>
+<div class="q">Growth distortion</div><div><b>Rapid sales growth inflates DSO</b> (and distorts the aging schedule) even when customers pay on time. The numerator (A/R) reflects recent high sales, but the denominator uses 12-month average sales.</div>
+<div class="q">Easing credit terms</div><div>Sales ↑ · A/R ↑ (more sales <i>and</i> higher DSO) · bad debts change · A/R management spending changes · cost of capital to finance the extra A/R. Analyze the <b>change in cash flows / NI</b>.</div>
+</div>
+
+<h3>Credit policy change: Monroe Co. (Ex 2)</h3>
+<div class="formula">DSO = weighted average of payment days
+  Old: 0.5(10) + 0.4(30) + 0.1(40) = 21 days
+  New: 0.6(10) + 0.2(40) + 0.2(50) = 24 days
+
+Cost of carrying receivables = (Sales/365 × DSO) × VC% × cost of capital</div>
+<div class="tbl"><table>
+<tr><th></th><th class="n">Old (1/10, n30)</th><th class="n">New (2/10, n40)</th></tr>
+<tr><td>Gross sales</td><td class="n">400,000</td><td class="n">530,000</td></tr>
+<tr><td>− Discounts (% taking × sales × disc%)</td><td class="n">2,000</td><td class="n">6,360</td></tr>
+<tr><td>= Net sales</td><td class="n">398,000</td><td class="n">523,640</td></tr>
+<tr><td>− Variable costs (70% of gross sales)</td><td class="n">280,000</td><td class="n">371,000</td></tr>
+<tr><td>= Profit before credit costs and taxes</td><td class="n">118,000</td><td class="n">152,640</td></tr>
+<tr><td>− Cost of carrying A/R</td><td class="n">3,222</td><td class="n">4,879</td></tr>
+<tr><td>− A/R management costs</td><td class="n">5,000</td><td class="n">2,000</td></tr>
+<tr><td>− Bad debts (2.5% → 6%)</td><td class="n">10,000</td><td class="n">31,800</td></tr>
+<tr><td>= EBT</td><td class="n">99,778</td><td class="n">113,961</td></tr>
+<tr><td>− Tax 25%</td><td class="n">24,945</td><td class="n">28,490</td></tr>
+<tr><th>Net income</th><th class="n">74,834</th><th class="n">85,471</th></tr>
+</table></div>
+<p><b>Effect: NI rises by ≈ $10,637, so ease the policy.</b></p>
+<p style="color:var(--muted);font-size:.92rem">Carrying cost, old: 400,000/365 × 21 = 23,014 A/R × 0.70 = 16,110 invested × 20% = 3,222. New: 530,000/365 × 24 = 34,849 × 0.70 × 0.20 = 4,879. This is the textbook (Brigham) method, where only the variable-cost portion of A/R needs financing. <b>Check this against your lab solution.</b> If your instructor charged the cost of capital on the full A/R balance, the carrying costs are 4,603 / 6,970, and the ΔNI answer changes slightly.</p>
+</section>
+
+<!-- ============ CH18 INVENTORY ============ -->
+<section class="page" data-tab="18 · Inventory">
+<h2>Inventory management</h2>
+<p class="sub">Ch 18, slides 17–18. Hold enough inventory to support operations while minimizing <b>ordering + carrying</b> costs.</p>
+<div class="cornell">
+<div class="q">Carrying costs</div><div>Interest, storage and handling, insurance, property taxes, spoilage and obsolescence</div>
+<div class="q">Ordering costs</div><div>Placing and receiving the order, taking delivery, setting up the production run</div>
+<div class="q">Why it matters</div><div>Better inventory management <b>frees up cash</b> and reduces financing costs. AI can find patterns and optimize order points, and blockchain can streamline processes.</div>
+<div class="q">Computerized control</div><div>Updates inventory in real time and automatically reorders at <b>order points</b>.</div>
+<div class="q">Just-in-time (JIT)</div><div>Parts arrive hours before they're needed (common in the auto industry). Requires <b>close manufacturer–supplier cooperation</b>. Often combined with <b>outsourcing</b>, which means moving parts manufacturing to third-party suppliers.</div>
+</div>
+<h3>Turnover → cash released (Ex 3)</h3>
+<div class="formula">COGS = $120M, inventory = $40M (current ITO = 3×). Target ITO = 4×.
+New inventory = COGS / ITO = 120 / 4 = $30M
+Cash flow increase = 40 − 30 = $10M</div>
+<p>Higher turnover means less inventory, and the reduction is a one-time cash inflow.</p>
+</section>
+
+<!-- ============ CH5 AFN ============ -->
+<section class="page" data-tab="5 · AFN & SSG">
+<h2>Financial planning, AFN and self-supporting growth</h2>
+<p class="sub">Ch 5, slides 1–10.</p>
+<div class="cornell">
+<div class="q">Planning hierarchy</div><div>Purpose (<b>shareholder value maximization</b>) → <b>objectives</b> (ROE 12%, market share 35%, EPS growth…) → <b>corporate strategy</b> (e.g., WestJet: "budget-priced, low-cost domestic airline") → <b>3 plans over about 5 years</b>: marketing, operating, financing.</div>
+<div class="q">Financial plan: 5 parts</div><div>1) Projected financial statements · 2) funds required · 3) sources of funds (internal or external) · 4) a management compensation system aligned with goals · 5) a system to monitor results and adjust</div>
+<div class="q">Sales forecast</div><div>The <b>starting point</b>: recent growth adjusted for the economy, industry, new products, competition, regulation, taxes, geopolitics, demographics. <b>Too optimistic</b> → excess assets and low returns. <b>Too pessimistic</b> → lost sales and market share.</div>
+<div class="q">AFN</div><div>A <b>shortcut</b> estimate of the <b>external capital</b> needed to support a sales forecast: new interest-bearing debt or new stock. <b>Not</b> extra A/P or accruals, because those are spontaneous.</div>
+</div>
+
+<div class="formula">AFN = (A*/S₀)ΔS − (L*/S₀)ΔS − M × S₁ × RR
+       └ new assets ┘   └ spontaneous ┘  └ retained earnings ┘
+                          liabilities
+
+A*   = assets that vary with sales     (A*/S₀ = capital intensity ratio)
+L*   = liabilities that vary with sales (A/P, accruals; NOT notes payable or LT debt)
+M    = profit margin = NI / S
+S₁   = next year's sales = S₀(1+g)      ΔS = S₁ − S₀
+RR   = retention ratio = 1 − payout = Add. to RE / NI</div>
+
+<h3>Tyner Ltd. (Ex 1), $000s</h3>
+<p>S₀ = 6,000, NI = 840, Div = 336, TA = 4,000 (CA 1,000 + capital assets 3,000), A/P = 500. Growth is 25% and capital assets are at <b>full capacity</b>, so A* = all 4,000.</p>
+<div class="formula">ΔS = 6,000 × 0.25 = 1,500       S₁ = 7,500
+M = 840/6,000 = 14%            RR = 504/840 = 60%
+
+AFN = (4,000/6,000)(1,500) − (500/6,000)(1,500) − (0.14)(7,500)(0.60)
+    =        1,000         −        125         −        630
+    = $245k  external funds needed</div>
+
+<div class="trap"><b>Capacity trap:</b> If capital assets were <b>not</b> at full capacity, they wouldn't need to grow, so A* = only the current assets of 1,000. Then AFN = (1,000/6,000)(1,500) − 125 − 630 = 250 − 755 = <b>−505</b>, a surplus of funds.</div>
+
+<h3>Assumptions and limits</h3>
+<div class="card"><ul>
+<li>Assumes <b>A*/S</b> and <b>L*/S</b> stay constant, and that the <b>profit margin</b> and <b>payout ratio</b> are unchanged.</li>
+<li>These assumptions are usually unrealistic. AFN is a <b>simplified</b> approach and <b>not a substitute</b> for full forecasted financial statements.</li>
+</ul></div>
+
+<h3>Self-supporting growth rate</h3>
+<p>The maximum sales growth achievable with <b>no external capital</b>. It's the g at which <b>AFN = 0</b>.</p>
+<div class="formula">            M × RR × S₀
+g*  =  ─────────────────────────
+        A* − L* − M × RR × S₀
+
+Tyner:  (0.14)(0.60)(6,000) = 504
+g* = 504 / (4,000 − 500 − 504) = 504 / 2,996 = 16.8%
+
+Check: ΔS = 1,008, S₁ = 7,008 → AFN = 672 − 84 − 588.67 ≈ 0 ✓</div>
+<div class="card"><b>Intuition for MC questions.</b> g* goes <b>up</b> with a higher profit margin, a higher retention ratio (lower payout), or more spontaneous liabilities. g* goes <b>down</b> with a higher capital intensity (A*/S). AFN moves the opposite way. If growth &gt; g*, then AFN &gt; 0.</div>
+
+<h3>Forecasted financial statements (slide 10, overview only)</h3>
+<p>FFS = pro forma statements. The method is more complex but more flexible, since each item can get its own assumption. The forecast balance sheet almost never balances. The amount needed to balance it is the <b>"plug"</b>, and it equals the <b>AFN</b>.</p>
+</section>
+
+<!-- ============ FORMULAS ============ -->
+<section class="page" data-tab="Formula sheet">
+<h2>Formulas and calculator</h2>
+<p class="sub">✅ = on the official midterm sheet (the quiz 2 sheet hasn't been posted yet, so assume similar). ✍️ = memorize.</p>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Formula</th><th></th></tr>
+<tr><td>Trade credit APR</td><td><code>Disc/(100−Disc) × 365/(Days credit − Disc period)</code></td><td>✅</td></tr>
+<tr><td>Trade credit EAR</td><td><code>(1 + Disc/(100−Disc))^(365/(Days − Disc period)) − 1</code></td><td>✅</td></tr>
+<tr><td>EAR from APR</td><td><code>(1 + APR/M)^M − 1</code></td><td>✅</td></tr>
+<tr><td>Discount-basis loan</td><td><code>Interest / (Principal − Interest)</code></td><td>✍️</td></tr>
+<tr><td>Factoring</td><td>Received now = A/R − deposit − interest − fee. Repay = A/R − deposit. Rate = repay/received − 1, then annualize with ^12</td><td>✍️</td></tr>
+<tr><td>Net float</td><td><code>(days × $/day written) − (days × $/day received)</code></td><td>✍️</td></tr>
+<tr><td>DSO</td><td><code>A/R / (Sales/365)</code>, or the weighted average of payment days</td><td>✅</td></tr>
+<tr><td>Cost of carrying A/R</td><td><code>(Sales/365 × DSO) × VC% × k</code></td><td>✍️</td></tr>
+<tr><td>Inventory turnover</td><td><code>COGS / Inventory</code> → new Inv = COGS / target ITO</td><td>✅</td></tr>
+<tr><td>NOWC</td><td><code>OCA − OCL</code></td><td>✅</td></tr>
+<tr><td>AFN</td><td><code>(A*/S₀)ΔS − (L*/S₀)ΔS − M·S₁·RR</code></td><td>✍️</td></tr>
+<tr><td>Self-supporting g*</td><td><code>M·RR·S₀ / (A* − L* − M·RR·S₀)</code></td><td>✍️</td></tr>
+</table></div>
+<h3>Calculator workflow</h3>
+<div class="card"><ul>
+<li>Set <b>P/Y = 1, C/Y = 1</b> by default. Then I/Y is the periodic rate, and you annualize it with <code>(1+i)^n − 1</code>.</li>
+<li>Money received is <b>+PV</b> and money paid back is <b>−FV / −PMT</b>. Mixed signs are required or you get an error.</li>
+<li>Clear TVM (<code>2nd CLR TVM</code>) before each problem.</li>
+<li>EAR from a periodic rate: e.g., 3.542% monthly → <code>1.03542 y^x 12 − 1</code>.</li>
+</ul></div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section class="page" data-tab="Practice MCQs">
+<h2>Practice MCQs</h2>
+<p class="sub">Do these closed-book. Click an answer to check it. Score: <span class="score" id="score">0 / 0</span></p>
+<div id="quiz"></div>
+</section>
+
+</main>
+
+<script>
+const Q=[
+["Terms are 1/15, net 45. What is the nominal (APR) cost of not taking the discount if you pay on day 45?",["10.10%","12.29%","13.01%","24.33%"],1,"APR = 1/99 × 365/30 = 12.29%. The EAR would be 13.01%, which is the distractor."],
+["Same terms (1/15, net 45). What is the EAR?",["12.29%","12.17%","13.01%","11.11%"],2,"(1 + 1/99)^(365/30) − 1 = 13.01%."],
+["With terms of 2/10, net 30, a firm that stretches payment to day 60 will see its cost of trade credit:",["Increase, because it is paying late","Decrease, because it gets more days for the same 2%","Stay the same","Become zero"],1,"Days of extra credit go from 20 to 50, so APR falls to 14.9% (EAR 15.9%)."],
+["A $50,000, 1-year loan at 8% on a discount basis has an effective rate of:",["8.00%","8.24%","8.70%","9.20%"],2,"Proceeds = 46,000. 4,000 / 46,000 = 8.70%."],
+["A 12% APR loan with interest paid monthly (add-on) has an EAR of:",["12.00%","12.36%","12.55%","12.68%"],3,"(1.01)^12 − 1 = 12.68%. 12.55% is the quarterly answer."],
+["A factor charges a 2% fee, 12% APR interest (on the full A/R), and a 10% deposit on a 1-month A/R of $20,000. What is the EAR?",["3.45%","41.4%","50.2%","51.8%"],2,"Received = 20,000 − 2,000 − 200 − 400 = 17,400. Repay = 20,000 − 2,000 = 18,000. Monthly = 3.448%, EAR = 1.03448^12 − 1 = 50.2%."],
+["Which source of financing is spontaneous?",["Line of credit","Commercial paper","Accounts payable","Short-term bank loan"],2,"Trade credit (A/P) grows and shrinks with sales."],
+["Under which arrangement can the bank refuse to lend during the contract?",["Committed line of credit","Uncommitted line of credit","Revolving line of credit","Bankers' acceptance"],1,"Uncommitted means the bank can refuse. Fees are charged on committed lines only."],
+["\"The dividend payout ratio cannot exceed 30%\" is an example of a:",["Positive covenant","Negative covenant","Compensating balance","Personal guarantee"],1,"A negative covenant is a promise NOT to do something."],
+["In pledging receivables, who collects the A/R?",["The lender","The factor","The borrower","The customer's bank"],2,"Pledging means the borrower collects. Factoring means the factor collects."],
+["Which inventory financing form suits specific, high-value items like cars?",["Blanket lien","Trust receipt","Field warehouse","Pledging"],1,"Trust receipts cover specific, identifiable high-value items."],
+["A firm writes $8,000/day in cheques that take 5 days to clear and receives $10,000/day that takes 3 days to clear. Net float is:",["+$10,000","−$10,000","+$70,000","+$2,000"],0,"Disbursement 40,000 − collection 30,000 = +10,000."],
+["Which is NOT one of the reasons for holding cash in Ch 18?",["Transactions","Precautionary","Compensating balances","Depreciation"],3,"The four are transactions, precautionary, compensating balances, and trade discounts."],
+["30% of customers pay on day 10, 50% on day 30, and 20% on day 60. With annual credit sales of $730,000, A/R are approximately:",["$40,000","$60,000","$73,000","$80,000"],1,"DSO = 3 + 15 + 12 = 30 days. Sales/day = 2,000. A/R = 60,000."],
+["Rapid sales growth in recent months will tend to make DSO:",["Fall even if customers pay late","Rise even if customers pay on schedule","Unchanged","Equal to the credit period"],1,"A/R reflect high recent sales, while the denominator uses 12-month average sales."],
+["COGS is $90M and inventory is $30M. If turnover rises to 5×, the cash released is:",["$6M","$12M","$18M","$30M"],1,"New inventory = 90/5 = 18. Cash released = 30 − 18 = 12."],
+["Proof-of-stake validation means:",["Nodes solve complex math puzzles","Validators pledge collateral","A central bank approves transactions","Smart contracts mine coins"],1,"PoS validators pledge collateral (e.g., Ethereum). PoW uses puzzles (e.g., Bitcoin)."],
+["A debt security with 2 months left to maturity is normally classified as:",["A short-term investment","A cash equivalent","A long-term investment","Inventory"],1,"Less than 3 months to maturity means a cash equivalent."],
+["S₀ = 10,000, A* = 5,000, L* = 1,000, M = 5%, payout = 40%, growth = 20%. What is the AFN?",["$360","$440","$800","$1,000"],1,"ΔS = 2,000, S₁ = 12,000. 0.5(2,000) − 0.1(2,000) − 0.05(12,000)(0.6) = 1,000 − 200 − 360 = 440."],
+["Same firm. What is the self-supporting growth rate?",["6.0%","7.5%","8.1%","10.0%"],2,"M·RR·S₀ = 300. 300 / (5,000 − 1,000 − 300) = 8.11%."],
+["Which change INCREASES the self-supporting growth rate?",["Higher dividend payout","Higher capital intensity ratio","Higher profit margin","Lower spontaneous liabilities"],2,"Higher M (or RR, or L*) means more internal funds per dollar of growth."],
+["Which is NOT included in AFN as a source of external capital?",["New bank notes payable","New common shares","New long-term bonds","Increase in accruals"],3,"Accruals and A/P are spontaneous and are already subtracted in the L* term."],
+["A cash budget differs from free cash flow mainly because the cash budget:",["Excludes capex","Includes payments to investors such as dividends and interest","Includes depreciation","Records sales rather than collections"],1,"FCF is what is available to investors. The cash budget includes the actual payments to them."],
+["20% of sales are collected in the month of sale with a 2% discount, 70% the next month, 10% the month after. Sales are Jan 100, Feb 120, Mar 150. What are March collections?",["$123.4","$124.0","$125.0","$128.0"],0,"150(0.2)(0.98) + 120(0.7) + 100(0.1) = 29.4 + 84 + 10 = 123.4."]
+];
+let answered=0,right=0;
+const box=document.getElementById('quiz');
+Q.forEach(([q,opts,ans,why],i)=>{
+  const d=document.createElement('div');d.className='mcq';
+  d.innerHTML=`<p>${i+1}. ${q}</p><div class="opts"></div><div class="why"></div>`;
+  const o=d.querySelector('.opts');
+  opts.forEach((t,j)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+j)+'. '+t;
+    b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');answered++;
+      if(j===ans){right++;b.classList.add('right')}else{b.classList.add('wrong');o.children[ans].classList.add('right')}
+      d.querySelector('.why').textContent=why;document.getElementById('score').textContent=right+' / '+answered};
+    o.appendChild(b)});
+  box.appendChild(d)});
+const pages=[...document.querySelectorAll('section.page')],nav=document.querySelector('nav.tabs');
+function show(i){pages.forEach((p,k)=>p.classList.toggle('on',k===i));[...nav.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));try{localStorage.setItem('q2tab',i)}catch(e){};window.scrollTo(0,0)}
+pages.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.dataset.tab;b.setAttribute('role','tab');b.onclick=()=>show(i);nav.appendChild(b)});
+let start=0;try{start=+localStorage.getItem('q2tab')||0}catch(e){}
+show(Math.min(start,pages.length-1));
+</script>
+</body>
+</html>
