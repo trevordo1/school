@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMGT 3130 Practice Quiz — Ch 4 & Ch 5 (slides 1–27)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 24px 16px 32px;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: none;
+            max-width: 520px;
+            width: 100%;
+            padding: 18px 16px 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 640px;
+        }
+
+        .quiz-header {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .quiz-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #232323;
+            margin-bottom: 4px;
+        }
+
+        .quiz-subtitle {
+            font-size: 13px;
+            color: #9d9d9d;
+        }
+
+        .progress-text {
+            text-align: left;
+            font-size: 13px;
+            color: #9d9d9d;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #2a2a2a;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .options::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .options::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 3px;
+        }
+
+        .options::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border-radius: 3px;
+        }
+
+        .options::-webkit-scrollbar-thumb:hover {
+            background: #a0a0a0;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #f8f8f8;
+        }
+
+        .option:hover:not(.selected):not(.disabled) {
+            border-color: #e6e6e6;
+            background: #f6f6f6;
+        }
+
+        .option.selected {
+            border-color: #d0d0d0;
+            background: #dedede;
+        }
+
+        .option.correct,
+        .option.wrong {
+            border-color: #f0f0f0;
+            background: #f8f8f8;
+        }
+
+        .option.disabled {
+            cursor: default;
+        }
+
+        .option-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            margin-right: 10px;
+            flex-shrink: 0;
+            color: #9d9d9d;
+            width: 22px;
+        }
+
+        .option.selected .option-label {
+            color: #3a3a3a;
+        }
+
+        .option.disabled .option-text {
+            color: #bdbdbd;
+        }
+
+        .option.disabled .option-label {
+            color: #bdbdbd;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 15px;
+            color: #3a3a3a;
+        }
+
+
+        .feedback-card {
+            padding: 14px 16px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .feedback-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feedback-card.correct {
+            background: #bfeacb;
+        }
+
+        .feedback-card.wrong {
+            background: #fff7f7;
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .feedback-header.correct {
+            color: #697b6e;
+        }
+
+        .feedback-header.wrong {
+            color: #a42d22;
+        }
+
+        .feedback-icon {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .feedback-answer {
+            font-size: 15px;
+            color: #2a2a2a;
+        }
+
+        .feedback-text {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .feedback-card.correct .feedback-text {
+            color: #444443;
+        }
+
+        .feedback-card.wrong .feedback-text {
+            color: #2e2e2f;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+            min-height: 52px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            min-width: 120px;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #6b7280;
+            border: 1px solid #e2e2e2;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #e5e5e5;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #424cf7;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            opacity: 0.95;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(66, 76, 247, 0.25);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+
+        .completion-container {
+            text-align: center;
+            display: none;
+        }
+
+        .completion-container.show {
+            display: block;
+        }
+
+        .completion-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .completion-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .completion-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .stat-card.score {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .stat-card.score .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .stat-card.score .stat-value {
+            color: white;
+        }
+
+        .completion-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .hint-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #4e4e4e;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .hint-toggle .chevron {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .hint-toggle.open .chevron {
+            transform: rotate(180deg);
+        }
+
+        .hint-panel {
+            padding: 12px 14px;
+            background: #ebecf8;
+            border-radius: 12px;
+            display: none;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .hint-panel.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hint-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: #4e4e4e;
+            margin-bottom: 6px;
+        }
+
+        .hint-text {
+            font-size: 13px;
+            color: #474749;
+            line-height: 1.5;
+        }
+
+        .hint-slot {
+            min-height: 72px;
+        }
+
+        .quiz-footer {
+            margin-top: auto;
+        }
+
+        .question-container {
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.18/dist/katex.min.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <div class="quiz-title">FMGT 3130 Practice Quiz — Ch 4 & Ch 5 (slides 1–27)</div>
+            <div class="quiz-subtitle">Based on 1 source</div>
+        </div>
+
+        <div id="quiz-content">
+            <!-- Questions will be rendered here -->
+        </div>
+
+        <div id="completion-screen" class="completion-container">
+            <div class="completion-icon">🎉</div>
+            <div class="completion-title">You did it! Quiz Complete.</div>
+            <div class="completion-subtitle">Here's how you performed</div>
+
+            <div class="stats-grid">
+                <div class="stat-card score">
+                    <div class="stat-label">Score</div>
+                    <div class="stat-value" id="score-value">0/50</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Accuracy</div>
+                    <div class="stat-value" id="accuracy-value">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Right</div>
+                    <div class="stat-value" id="right-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Wrong</div>
+                    <div class="stat-value" id="wrong-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Skipped</div>
+                    <div class="stat-value" id="skipped-value">0</div>
+                </div>
+            </div>
+
+            <div class="completion-buttons">
+                <button class="btn btn-secondary" onclick="reviewQuiz()">Review Quiz</button>
+                <button class="btn btn-primary" onclick="retakeQuiz()">Retake Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.18/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.18/dist/contrib/auto-render.min.js"></script>
+    <script>
+        const questions = [{"question": "[Ch 4] Obligations arising from past events that are expected to result in an outflow of economic benefits are:", "options": ["liabilities.", "equity.", "assets."], "correctIndex": 0, "hint": "Think 'owed', not 'owned'.", "correctExplanation": "That is the formal definition of a liability. Assets are resources controlled that bring future benefits; equity is the residual (A − L).", "wrongExplanation": "Correct answer: A. That is the formal definition of a liability. Assets are resources controlled that bring future benefits; equity is the residual (A − L)."}, {"question": "[Ch 4] An item is most likely recognized on the balance sheet when:", "options": ["it has a quoted market price on an active exchange.", "management expects it to increase in value over time.", "it is probable that future economic benefits will flow to or from the entity and its cost or value can be measured reliably."], "correctIndex": 2, "hint": "There are two recognition criteria.", "correctExplanation": "Recognition requires both probable future economic benefit and reliable measurement. A market price is not required.", "wrongExplanation": "Correct answer: C. Recognition requires both probable future economic benefit and reliable measurement. A market price is not required."}, {"question": "[Ch 4] Which of the following is least likely a reason that shareholders' equity on the balance sheet differs from the market value of equity?", "options": ["Some assets are measured at historical cost while others are at fair value.", "Management skill and reputation are not recognized as assets.", "Equity is calculated as total assets minus total liabilities."], "correctIndex": 2, "hint": "Two of these explain the gap; one is just the definition of equity.", "correctExplanation": "A − L = E is simply how book equity is computed. The mixed measurement model and unrecorded factors (reputation, management skill, expected future cash flows) are what cause book and market values to differ.", "wrongExplanation": "Correct answer: C. A − L = E is simply how book equity is computed. The mixed measurement model and unrecorded factors (reputation, management skill, expected future cash flows) are what cause book and market values to differ."}, {"question": "[Ch 4] A shipbuilder has an operating cycle of 30 months. Inventory it expects to sell in 20 months is most likely classified as:", "options": ["a non-current asset.", "investment property.", "a current asset."], "correctIndex": 2, "hint": "One year OR one operating cycle — whichever is greater.", "correctExplanation": "Current assets are those expected to be realized within one year or one operating cycle, whichever is greater. With a 30-month cycle, 20-month inventory is current.", "wrongExplanation": "Correct answer: C. Current assets are those expected to be realized within one year or one operating cycle, whichever is greater. With a 30-month cycle, 20-month inventory is current."}, {"question": "[Ch 4] A company has current assets of €450,000 and current liabilities of €300,000. Its working capital is:", "options": ["€150,000.", "€750,000.", "1.5."], "correctIndex": 0, "hint": "Working capital is a difference, not a ratio.", "correctExplanation": "Working capital = current assets − current liabilities = 450,000 − 300,000 = €150,000. 1.5 is the current ratio.", "wrongExplanation": "Correct answer: A. Working capital = current assets − current liabilities = 450,000 − 300,000 = €150,000. 1.5 is the current ratio."}, {"question": "[Ch 4] Which of the following is most likely classified as a cash equivalent?", "options": ["A Treasury bill purchased six months before it matures.", "A Treasury bill purchased two months before it matures.", "Shares of a publicly listed company held for sale next month."], "correctIndex": 1, "hint": "Check the original maturity at purchase.", "correctExplanation": "Cash equivalents have original maturities of 3 months or less. The 6-month T-bill and listed shares are marketable securities.", "wrongExplanation": "Correct answer: B. Cash equivalents have original maturities of 3 months or less. The 6-month T-bill and listed shares are marketable securities."}, {"question": "[Ch 4] Under the allowance method, writing off a specific customer's uncollectible account will:", "options": ["reduce both accounts receivable and the allowance for doubtful accounts.", "increase bad debt expense and reduce accounts receivable.", "reduce accounts receivable and increase the allowance for doubtful accounts."], "correctIndex": 0, "hint": "The expense was already estimated when the allowance was set up.", "correctExplanation": "A write-off removes the account from both A/R and the allowance (a contra account). Net receivables are unchanged.", "wrongExplanation": "Correct answer: A. A write-off removes the account from both A/R and the allowance (a contra account). Net receivables are unchanged."}, {"question": "[Ch 4] Inventory has a cost of €120. Its estimated selling price is €130, estimated costs to complete are €8, and estimated selling costs are €6. Under IFRS, the inventory is reported at:", "options": ["€124.", "€120.", "€116."], "correctIndex": 2, "hint": "Compute NRV, then take the lower of cost and NRV.", "correctExplanation": "NRV = 130 − 8 − 6 = 116. The lower of cost (120) and NRV (116) is €116.", "wrongExplanation": "Correct answer: C. NRV = 130 − 8 − 6 = 116. The lower of cost (120) and NRV (116) is €116."}, {"question": "[Ch 4] Which inventory cost formula is not permitted under IFRS?", "options": ["FIFO.", "LIFO.", "Weighted average cost."], "correctIndex": 1, "hint": "IFRS allows only three methods.", "correctExplanation": "IFRS permits FIFO, weighted average cost, and specific identification. LIFO is not permitted (it is allowed only under US GAAP).", "wrongExplanation": "Correct answer: B. IFRS permits FIFO, weighted average cost, and specific identification. LIFO is not permitted (it is allowed only under US GAAP)."}, {"question": "[Ch 4] Wages earned by employees during the last week of December that will be paid on January 5 are reported on the December 31 balance sheet as:", "options": ["accrued expenses.", "deferred income.", "prepaid expenses."], "correctIndex": 0, "hint": "The expense has been incurred but cash hasn't moved yet.", "correctExplanation": "Accrued expenses are expenses recognized on the income statement but not yet paid. Prepaid expenses are paid in advance (an asset); deferred income is cash received before delivery.", "wrongExplanation": "Correct answer: A. Accrued expenses are expenses recognized on the income statement but not yet paid. Prepaid expenses are paid in advance (an asset); deferred income is cash received before delivery."}, {"question": "[Ch 4] Under the cost model, property, plant, and equipment is reported at:", "options": ["fair value at the most recent revaluation date less subsequent accumulated depreciation.", "historical cost less accumulated depreciation and impairment losses.", "current fair value at each reporting date."], "correctIndex": 1, "hint": "The cost model never writes an asset up.", "correctExplanation": "Cost model = historical cost − accumulated depreciation (or depletion) − impairment. Option B describes the revaluation model; option C describes the fair value model for investment property.", "wrongExplanation": "Correct answer: B. Cost model = historical cost − accumulated depreciation (or depletion) − impairment. Option B describes the revaluation model; option C describes the fair value model for investment property."}, {"question": "[Ch 4] A company reporting under IFRS chooses the revaluation model for one of its office buildings. For its other office buildings, the company:", "options": ["must use the fair value model.", "may continue to use the cost model.", "must also use the revaluation model."], "correctIndex": 2, "hint": "The choice applies at the level of the asset class.", "correctExplanation": "IFRS requires the same model to be applied to an entire class of assets.", "wrongExplanation": "Correct answer: C. IFRS requires the same model to be applied to an entire class of assets."}, {"question": "[Ch 4] A building owned by a company and held to earn rental income is most likely classified as:", "options": ["property, plant, and equipment.", "investment property.", "inventory."], "correctIndex": 1, "hint": "It's not used in operations and not held for sale in the ordinary course.", "correctExplanation": "Property held to earn rent or for capital appreciation is investment property, which may be measured using the cost model or the fair value model.", "wrongExplanation": "Correct answer: B. Property held to earn rent or for capital appreciation is investment property, which may be measured using the cost model or the fair value model."}, {"question": "[Ch 4] Under IFRS, an intangible asset may be measured using the revaluation model only if:", "options": ["an active market exists for the asset.", "the asset has an indefinite useful life.", "the asset was developed internally."], "correctIndex": 0, "hint": "Revaluation needs a reliable fair value.", "correctExplanation": "Intangibles may use the cost or revaluation model, but revaluation is allowed only when an active market exists.", "wrongExplanation": "Correct answer: A. Intangibles may use the cost or revaluation model, but revaluation is allowed only when an active market exists."}, {"question": "[Ch 4] A company pays €800 million to acquire a target. The fair value of the target's identifiable assets is €950 million and the fair value of its liabilities is €300 million. Goodwill is closest to:", "options": ["€500 million.", "€650 million.", "€150 million."], "correctIndex": 2, "hint": "First find net identifiable assets.", "correctExplanation": "Net identifiable assets = 950 − 300 = 650. Goodwill = 800 − 650 = €150 million.", "wrongExplanation": "Correct answer: C. Net identifiable assets = 950 − 300 = 650. Goodwill = 800 − 650 = €150 million."}, {"question": "[Ch 4] A government bond whose cash flows are solely principal and interest, held in a business model to collect those cash flows until maturity, is measured at:", "options": ["amortized cost, with unrealized gains and losses not recognized.", "fair value, with unrealized gains and losses in profit or loss.", "fair value, with unrealized gains and losses in other comprehensive income."], "correctIndex": 0, "hint": "Hold to maturity → no need to track market value.", "correctExplanation": "Assets held to collect principal and interest until maturity are carried at amortized cost; changes in fair value are not recognized.", "wrongExplanation": "Correct answer: A. Assets held to collect principal and interest until maturity are carried at amortized cost; changes in fair value are not recognized."}, {"question": "[Ch 4] A deferred tax asset most likely arises when:", "options": ["a company pays its income taxes after the year-end.", "taxes payable exceed income tax expense because of temporary differences.", "income tax expense exceeds taxes payable because of temporary differences."], "correctIndex": 1, "hint": "DTA = tax paid early.", "correctExplanation": "A deferred tax asset represents taxes paid before the related expense is recognized, so taxes payable > tax expense. It can also come from tax losses carried forward.", "wrongExplanation": "Correct answer: B. A deferred tax asset represents taxes paid before the related expense is recognized, so taxes payable > tax expense. It can also come from tax losses carried forward."}, {"question": "[Ch 4] A company issues bonds with a face value of €2,000,000 at a price of 96. The bonds are initially reported at:", "options": ["€2,080,000.", "€1,920,000.", "€2,000,000."], "correctIndex": 1, "hint": "Issued below par = discount.", "correctExplanation": "2,000,000 × 0.96 = €1,920,000. The €80,000 discount is amortized so the carrying amount reaches face value at maturity.", "wrongExplanation": "Correct answer: B. 2,000,000 × 0.96 = €1,920,000. The €80,000 discount is amortized so the carrying amount reaches face value at maturity."}, {"question": "[Ch 4] Preferred shares that must be redeemed for a fixed amount on a specified future date are classified as:", "options": ["treasury shares.", "financial liabilities.", "equity."], "correctIndex": 1, "hint": "A mandatory payment is an obligation.", "correctExplanation": "Perpetual, non-redeemable preferred shares are equity; preferred shares with mandatory redemption at a fixed amount are financial liabilities.", "wrongExplanation": "Correct answer: B. Perpetual, non-redeemable preferred shares are equity; preferred shares with mandatory redemption at a fixed amount are financial liabilities."}, {"question": "[Ch 4] When a company repurchases its own shares and holds them in treasury, it records:", "options": ["an increase in shareholders' equity.", "a reduction in shareholders' equity.", "a gain or loss on the income statement."], "correctIndex": 1, "hint": "Cash leaves and shares outstanding fall.", "correctExplanation": "Treasury share purchases reduce equity (and cash). Treasury shares are non-voting, receive no dividends, and no gain or loss is recognized when they are reissued.", "wrongExplanation": "Correct answer: B. Treasury share purchases reduce equity (and cash). Treasury shares are non-voting, receive no dividends, and no gain or loss is recognized when they are reissued."}, {"question": "[Ch 4] A company has 1,000,000 shares authorized, 600,000 shares issued, and 50,000 shares held in treasury. Shares outstanding are:", "options": ["950,000.", "550,000.", "600,000."], "correctIndex": 1, "hint": "Outstanding = issued − treasury.", "correctExplanation": "600,000 − 50,000 = 550,000. Authorized shares are the maximum allowed and don't enter the calculation.", "wrongExplanation": "Correct answer: B. 600,000 − 50,000 = 550,000. Authorized shares are the maximum allowed and don't enter the calculation."}, {"question": "[Ch 4] In a vertical common-size balance sheet, each line item is expressed as a percentage of:", "options": ["total assets.", "total revenue.", "total equity."], "correctIndex": 0, "hint": "Vertical = down the balance sheet.", "correctExplanation": "Vertical common-size analysis states each balance sheet item as a % of total assets.", "wrongExplanation": "Correct answer: A. Vertical common-size analysis states each balance sheet item as a % of total assets."}, {"question": "[Ch 4] A company reports cash €40, marketable securities €20, receivables €60, inventory €80, prepaid expenses €10, and current liabilities €150. Its quick ratio is closest to:", "options": ["1.40.", "0.40.", "0.80."], "correctIndex": 2, "hint": "Exclude inventory and prepaids.", "correctExplanation": "Quick ratio = (40 + 20 + 60) ÷ 150 = 0.80. 1.40 is the current ratio (210 ÷ 150) and 0.40 is the cash ratio.", "wrongExplanation": "Correct answer: C. Quick ratio = (40 + 20 + 60) ÷ 150 = 0.80. 1.40 is the current ratio (210 ÷ 150) and 0.40 is the cash ratio."}, {"question": "[Ch 4] Using the same data (cash €40, marketable securities €20, receivables €60, inventory €80, prepaid expenses €10, current liabilities €150), the cash ratio is closest to:", "options": ["0.27.", "0.80.", "0.40."], "correctIndex": 2, "hint": "Only cash and marketable securities.", "correctExplanation": "Cash ratio = (40 + 20) ÷ 150 = 0.40. 0.27 uses cash alone; 0.80 is the quick ratio.", "wrongExplanation": "Correct answer: C. Cash ratio = (40 + 20) ÷ 150 = 0.40. 0.27 uses cash alone; 0.80 is the quick ratio."}, {"question": "[Ch 4] A company has total assets of €500 million, total liabilities of €300 million, and total equity of €200 million. Its financial leverage ratio is closest to:", "options": ["0.6.", "2.5.", "1.5."], "correctIndex": 1, "hint": "Total assets ÷ total equity.", "correctExplanation": "Financial leverage (equity multiplier) = 500 ÷ 200 = 2.5. 0.6 is the total liabilities to total assets ratio; 1.5 is debt-to-equity.", "wrongExplanation": "Correct answer: B. Financial leverage (equity multiplier) = 500 ÷ 200 = 2.5. 0.6 is the total liabilities to total assets ratio; 1.5 is debt-to-equity."}, {"question": "[Ch 4] A limitation of the current ratio is that it:", "options": ["treats all current assets the same regardless of how close they are to cash.", "includes long-term debt in the denominator.", "relies on income statement data that may be manipulated."], "correctIndex": 0, "hint": "Compare marketable securities with inventory.", "correctExplanation": "The current ratio ignores differences in nearness to cash, is a single point-in-time measure, and is sensitive to end-of-period decisions.", "wrongExplanation": "Correct answer: A. The current ratio ignores differences in nearness to cash, is a single point-in-time measure, and is sensitive to end-of-period decisions."}, {"question": "[Ch 4] Common-size balance sheets show Company X with goodwill of 0% of total assets while its industry peers average 20%. Company X has most likely:", "options": ["better liquidity than its peers.", "grown mainly internally rather than through acquisitions.", "higher solvency risk than its peers."], "correctIndex": 1, "hint": "Where does goodwill come from?", "correctExplanation": "Goodwill only arises from acquisitions, so zero goodwill suggests internal growth. Goodwill tells you nothing directly about liquidity or solvency.", "wrongExplanation": "Correct answer: B. Goodwill only arises from acquisitions, so zero goodwill suggests internal growth. Goodwill tells you nothing directly about liquidity or solvency."}, {"question": "[Ch 5] Cash paid to employees for wages is classified on the cash flow statement as:", "options": ["an investing activity.", "an operating activity.", "a financing activity."], "correctIndex": 1, "hint": "Day-to-day revenue-generating activity.", "correctExplanation": "Payments to employees, suppliers, and for taxes are operating cash flows.", "wrongExplanation": "Correct answer: B. Payments to employees, suppliers, and for taxes are operating cash flows."}, {"question": "[Ch 5] A company's repurchase of its own common shares is classified as:", "options": ["an operating activity.", "an investing activity.", "a financing activity."], "correctIndex": 2, "hint": "It returns capital to owners.", "correctExplanation": "Issuing or repurchasing equity, issuing or repaying debt, and (under US GAAP) paying dividends are financing activities.", "wrongExplanation": "Correct answer: C. Issuing or repurchasing equity, issuing or repaying debt, and (under US GAAP) paying dividends are financing activities."}, {"question": "[Ch 5] Under US GAAP, interest received is classified as:", "options": ["an investing activity.", "either an operating or an investing activity.", "an operating activity."], "correctIndex": 2, "hint": "US GAAP gives no choice here.", "correctExplanation": "US GAAP classifies interest received, interest paid, and dividends received as operating. Only IFRS offers a choice.", "wrongExplanation": "Correct answer: C. US GAAP classifies interest received, interest paid, and dividends received as operating. Only IFRS offers a choice."}, {"question": "[Ch 5] Under IFRS, dividends received may be classified as:", "options": ["either operating or investing activities.", "investing activities only.", "either operating or financing activities."], "correctIndex": 0, "hint": "Money received is a return on an investment.", "correctExplanation": "IFRS: interest and dividends received → operating or investing. Interest and dividends paid → operating or financing.", "wrongExplanation": "Correct answer: A. IFRS: interest and dividends received → operating or investing. Interest and dividends paid → operating or financing."}, {"question": "[Ch 5] Which classification of dividends paid is acceptable under both IFRS and US GAAP?", "options": ["Investing.", "Operating.", "Financing."], "correctIndex": 2, "hint": "US GAAP has only one answer for this item.", "correctExplanation": "US GAAP requires dividends paid to be financing; IFRS permits operating or financing. Only financing satisfies both.", "wrongExplanation": "Correct answer: C. US GAAP requires dividends paid to be financing; IFRS permits operating or financing. Only financing satisfies both."}, {"question": "[Ch 5] A company classifies interest paid as a financing cash outflow. It most likely reports under:", "options": ["US GAAP.", "IFRS.", "either IFRS or US GAAP."], "correctIndex": 1, "hint": "Which standard allows a choice?", "correctExplanation": "Under US GAAP interest paid must be operating. IFRS allows interest paid to be classified as operating or financing.", "wrongExplanation": "Correct answer: B. Under US GAAP interest paid must be operating. IFRS allows interest paid to be classified as operating or financing."}, {"question": "[Ch 5] A company acquires land by issuing common shares to the seller. This transaction is:", "options": ["reported as an operating outflow.", "reported as an investing outflow and a financing inflow.", "excluded from the cash flow statement and disclosed in a note or supplementary schedule."], "correctIndex": 2, "hint": "Did any cash change hands?", "correctExplanation": "Non-cash investing and financing transactions are not reported on the cash flow statement but must be disclosed in a note or supplementary schedule.", "wrongExplanation": "Correct answer: C. Non-cash investing and financing transactions are not reported on the cash flow statement but must be disclosed in a note or supplementary schedule."}, {"question": "[Ch 5] A company issues a €50 million 180-day note to buy inventory and €200 million of long-term debt to buy equipment. The effect on cash flow from operating activities is:", "options": ["a decrease of €250 million.", "a decrease of €50 million.", "no effect."], "correctIndex": 1, "hint": "Inventory purchases are operating; equipment purchases are investing.", "correctExplanation": "Buying inventory is an operating outflow of €50 million. Both debt issues are financing inflows (€250 million) and the equipment is an investing outflow (€200 million). The treatment is the same under IFRS and US GAAP.", "wrongExplanation": "Correct answer: B. Buying inventory is an operating outflow of €50 million. Both debt issues are financing inflows (€250 million) and the equipment is an investing outflow (€200 million). The treatment is the same under IFRS and US GAAP."}, {"question": "[Ch 5] A company bought equipment for €300,000, sold land for €120,000 (recognizing a €20,000 gain), issued bonds for €400,000, and recorded €15,000 equity in earnings of an affiliate. Net cash flow from investing activities is closest to:", "options": ["(€180,000).", "€220,000.", "(€160,000)."], "correctIndex": 0, "hint": "Only cash from buying and selling long-term assets counts.", "correctExplanation": "Investing = (300,000) + 120,000 = (€180,000). The gain is already in the €120,000 proceeds, the bond issue is financing, and equity in earnings is not a cash flow.", "wrongExplanation": "Correct answer: A. Investing = (300,000) + 120,000 = (€180,000). The gain is already in the €120,000 proceeds, the bond issue is financing, and equity in earnings is not a cash flow."}, {"question": "[Ch 5] Which method of presenting operating cash flow begins with net income?", "options": ["Both methods.", "The direct method.", "The indirect method."], "correctIndex": 2, "hint": "One method reconciles profit to cash.", "correctExplanation": "The indirect method starts with net income and adjusts for non-cash items, non-operating items, and working capital changes. The direct method lists cash receipts and payments.", "wrongExplanation": "Correct answer: C. The indirect method starts with net income and adjusts for non-cash items, non-operating items, and working capital changes. The direct method lists cash receipts and payments."}, {"question": "[Ch 5] Accounts receivable were €40 million at the start of the year and €55 million at year-end. Revenue for the year was €300 million. Cash collected from customers is closest to:", "options": ["€300 million.", "€315 million.", "€285 million."], "correctIndex": 2, "hint": "Beginning A/R + Revenue − Cash collected = Ending A/R.", "correctExplanation": "40 + 300 − 55 = €285 million. Receivables rose, so cash collected is less than revenue.", "wrongExplanation": "Correct answer: C. 40 + 300 − 55 = €285 million. Receivables rose, so cash collected is less than revenue."}, {"question": "[Ch 5] Cost of goods sold is €500 million. Inventory decreased by €20 million and accounts payable increased by €15 million. Cash paid to suppliers is closest to:", "options": ["€495 million.", "€465 million.", "€535 million."], "correctIndex": 1, "hint": "First find purchases, then adjust for payables.", "correctExplanation": "Purchases = 500 − 20 = 480. Cash paid = 480 − 15 = €465 million.", "wrongExplanation": "Correct answer: B. Purchases = 500 − 20 = 480. Cash paid = 480 − 15 = €465 million."}, {"question": "[Ch 5] Wage expense was €90 million. Wages payable were €12 million at the beginning of the year and €7 million at the end. Cash paid to employees is closest to:", "options": ["€95 million.", "€90 million.", "€85 million."], "correctIndex": 0, "hint": "Did the liability go up or down?", "correctExplanation": "Wages payable fell by 5, so the company paid more than it expensed: 90 + 5 = €95 million.", "wrongExplanation": "Correct answer: A. Wages payable fell by 5, so the company paid more than it expensed: 90 + 5 = €95 million."}, {"question": "[Ch 5] Other operating expenses were €60 million. Prepaid expenses increased by €5 million and accrued liabilities increased by €8 million. Cash paid for other operating expenses is closest to:", "options": ["€57 million.", "€63 million.", "€73 million."], "correctIndex": 0, "hint": "Asset up → more cash out; liability up → less cash out.", "correctExplanation": "60 + 5 − 8 = €57 million.", "wrongExplanation": "Correct answer: A. 60 + 5 − 8 = €57 million."}, {"question": "[Ch 5] Interest expense was €25 million and interest payable increased by €4 million. Income tax expense was €40 million and taxes payable decreased by €6 million. Cash paid for interest and taxes, respectively, is closest to:", "options": ["€21 million and €34 million.", "€29 million and €34 million.", "€21 million and €46 million."], "correctIndex": 2, "hint": "Treat each one separately.", "correctExplanation": "Interest: 25 − 4 = €21 million (payable rose). Taxes: 40 + 6 = €46 million (payable fell).", "wrongExplanation": "Correct answer: C. Interest: 25 − 4 = €21 million (payable rose). Taxes: 40 + 6 = €46 million (payable fell)."}, {"question": "[Ch 5] Equipment (at cost) was €400 at the start of the year and €450 at the end; €90 of equipment was purchased. Accumulated depreciation was €150 at the start and €170 at the end; depreciation expense was €35. A gain of €8 was recorded on equipment sold. Cash received from the sale is closest to:", "options": ["€33.", "€17.", "€25."], "correctIndex": 0, "hint": "Find cost sold, then accumulated depreciation sold, then book value.", "correctExplanation": "Cost sold = 400 + 90 − 450 = 40. Acc. dep. sold = 150 + 35 − 170 = 15. Book value = 25. Cash = 25 + 8 gain = €33.", "wrongExplanation": "Correct answer: A. Cost sold = 400 + 90 − 450 = 40. Acc. dep. sold = 150 + 35 − 170 = 15. Book value = 25. Cash = 25 + 8 gain = €33."}, {"question": "[Ch 5] Retained earnings were €500 million at the beginning of the year and €590 million at the end. Net income was €140 million. Dividends paid are closest to:", "options": ["€90 million.", "€230 million.", "€50 million."], "correctIndex": 2, "hint": "Beginning RE + NI − Dividends = Ending RE.", "correctExplanation": "500 + 140 − 590 = €50 million.", "wrongExplanation": "Correct answer: C. 500 + 140 − 590 = €50 million."}, {"question": "[Ch 5] Net income was €80 million and depreciation €25 million. The company recorded a €10 million gain on sale of equipment. Accounts receivable increased €12 million, inventory decreased €6 million, and accounts payable decreased €9 million. Cash flow from operations (indirect method) is closest to:", "options": ["€62 million.", "€80 million.", "€98 million."], "correctIndex": 1, "hint": "Add back non-cash expenses, remove gains, adjust working capital.", "correctExplanation": "80 + 25 − 10 − 12 + 6 − 9 = €80 million.", "wrongExplanation": "Correct answer: B. 80 + 25 − 10 − 12 + 6 − 9 = €80 million."}, {"question": "[Ch 5] Using the indirect method, an increase in accounts payable is:", "options": ["added to net income.", "subtracted from net income.", "excluded from the operating section."], "correctIndex": 0, "hint": "Liability up → cash kept.", "correctExplanation": "An increase in an operating liability means expenses were recognized but not yet paid, so it is added back.", "wrongExplanation": "Correct answer: A. An increase in an operating liability means expenses were recognized but not yet paid, so it is added back."}, {"question": "[Ch 5] Using the indirect method, a loss on the sale of equipment is:", "options": ["subtracted from net income.", "reported as an investing outflow.", "added back to net income."], "correctIndex": 2, "hint": "The cash proceeds already appear in investing.", "correctExplanation": "The loss reduced net income but used no operating cash, so it is added back. The full proceeds are an investing inflow.", "wrongExplanation": "Correct answer: C. The loss reduced net income but used no operating cash, so it is added back. The full proceeds are an investing inflow."}, {"question": "[Ch 5] For a mature company, net income has been consistently and significantly higher than cash flow from operations. This most likely suggests:", "options": ["strong earnings quality.", "unusually large depreciation expense.", "possible low earnings quality from aggressive accounting choices."], "correctIndex": 2, "hint": "For a mature firm, CFO normally exceeds NI.", "correctExplanation": "Mature companies' CFO usually exceeds NI because of non-cash expenses. High NI with weak CFO can signal aggressive accounting. Large depreciation would push CFO above NI, not below.", "wrongExplanation": "Correct answer: C. Mature companies' CFO usually exceeds NI because of non-cash expenses. High NI with weak CFO can signal aggressive accounting. Large depreciation would push CFO above NI, not below."}, {"question": "[Ch 5] A newly established company reports negative cash flow from operations. This is most likely because it is:", "options": ["repaying long-term debt.", "building up inventory and receivables as it extends credit to new customers.", "paying large dividends to its shareholders."], "correctIndex": 1, "hint": "Dividends and debt repayment aren't operating.", "correctExplanation": "Growth companies often have negative CFO early on while investing in inventory and receivables. Dividends and debt repayments are financing activities.", "wrongExplanation": "Correct answer: B. Growth companies often have negative CFO early on while investing in inventory and receivables. Dividends and debt repayments are financing activities."}, {"question": "[Ch 5] An analyst notes that a company funds large capital expenditures each year mainly by issuing new long-term debt rather than from operating cash flow. The analyst's main concern is most likely:", "options": ["the company's low financial leverage.", "excess liquidity that is not being invested.", "the company's dependence on external financing and its ability to repay the debt."], "correctIndex": 2, "hint": "Think about Step 3 and Step 4 of cash flow analysis.", "correctExplanation": "If capex is funded by financing rather than excess CFO, the analyst should ask whether borrowing is sustainable and when repayment is due. Borrowing raises, not lowers, leverage.", "wrongExplanation": "Correct answer: C. If capex is funded by financing rather than excess CFO, the analyst should ask whether borrowing is sustainable and when repayment is due. Borrowing raises, not lowers, leverage."}];
+        const totalQuestions = questions.length;
+        let currentQuestionIndex = 0;
+        let userAnswers = []; // Store user's answers {questionIndex, selectedIndex, isCorrect}
+        let isReviewMode = false;
+
+        function renderMath(target) {
+            if (!target || typeof renderMathInElement !== 'function') return;
+            renderMathInElement(target, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\(', right: '\)', display: false},
+                    {left: '\[', right: '\]', display: true}
+                ],
+                throwOnError: false
+            });
+        }
+
+        function initQuiz() {
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const quizContent = document.getElementById('quiz-content');
+            const question = questions[currentQuestionIndex];
+            const userAnswer = userAnswers[currentQuestionIndex];
+
+            const isAnswered = userAnswer !== undefined;
+
+            // Determine button states
+            const showPrevious = currentQuestionIndex > 0;
+            const showNext = isAnswered && currentQuestionIndex < totalQuestions - 1;
+            const showFinish = isAnswered && currentQuestionIndex === totalQuestions - 1 && !isReviewMode;
+            const showFinishReview = isReviewMode && currentQuestionIndex === totalQuestions - 1;
+            const showHint = !!question.hint;
+
+            let optionsHtml = '';
+            question.options.forEach((option, index) => {
+                const letter = String.fromCharCode(65 + index); // A, B, C, D
+
+                if (isAnswered) {
+                    if (index === question.correctIndex) {
+                        const correctExplain = question.correctExplanation || question.explanation || '';
+                        optionsHtml += `
+                            <div class="feedback-card correct show">
+                                <div class="feedback-answer">${letter}. ${option}</div>
+                                <div class="feedback-header correct">
+                                    <span class="feedback-icon">✓</span>
+                                    <span>Right answer</span>
+                                </div>
+                                <div class="feedback-text">${correctExplain}</div>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    if (!userAnswer.isCorrect && index === userAnswer.selectedIndex) {
+                        const wrongExplain = question.wrongExplanation || question.explanation || '';
+                        optionsHtml += `
+                            <div class="feedback-card wrong show">
+                                <div class="feedback-answer">${letter}. ${option}</div>
+                                <div class="feedback-header wrong">
+                                    <span class="feedback-icon">✕</span>
+                                    <span>Not quite</span>
+                                </div>
+                                <div class="feedback-text">${wrongExplain}</div>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    optionsHtml += `
+                        <div class="option disabled" data-index="${index}">
+                            <span class="option-label">${letter}.</span>
+                            <span class="option-text">${option}</span>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const optionClass = index === (userAnswer ? userAnswer.selectedIndex : -1) ? 'option selected' : 'option';
+                optionsHtml += `
+                    <div class="${optionClass}" onclick="selectAnswer(${index})" data-index="${index}">
+                        <span class="option-label">${letter}.</span>
+                        <span class="option-text">${option}</span>
+                    </div>
+                `;
+            });
+
+            let hintHtml = '';
+            if (showHint) {
+                hintHtml = `
+                    <button class="hint-toggle" id="hint-toggle" onclick="toggleHint()">
+                        <span>Hint</span>
+                        <span class="chevron">⌃</span>
+                    </button>
+                    <div id="hint-panel" class="hint-panel">
+                        <div class="hint-title">Hint</div>
+                        <div class="hint-text">${question.hint}</div>
+                    </div>
+                `;
+            }
+
+            let buttonsHtml = `
+                <div class="quiz-footer">
+                    <div class="buttons">
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn btn-secondary" onclick="previousQuestion()" ${showPrevious ? '' : 'disabled'}>
+                                Previous
+                            </button>
+                        </div>
+                        <div>
+                            ${showNext ? '<button class="btn btn-primary" onclick="nextQuestion()">Next</button>' : ''}
+                            ${showFinish ? '<button class="btn btn-primary" onclick="finishQuiz()">Finish Quiz</button>' : ''}
+                            ${showFinishReview ? '<button class="btn btn-primary" onclick="finishReview()">Finish Review</button>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            quizContent.innerHTML = `
+                <div class="progress-text">${currentQuestionIndex + 1} / ${totalQuestions}</div>
+                <div class="question-text">${question.question}</div>
+                <div class="options">
+                    ${optionsHtml}
+                </div>
+                <div class="hint-slot">
+                    ${hintHtml}
+                </div>
+                ${buttonsHtml}
+            `;
+            renderMath(quizContent);
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === question.correctIndex;
+
+            // Store the answer
+            userAnswers[currentQuestionIndex] = {
+                questionIndex: currentQuestionIndex,
+                selectedIndex: selectedIndex,
+                isCorrect: isCorrect
+            };
+
+            // Re-render to show feedback
+            renderQuestion();
+        }
+
+        function toggleHint() {
+            const hintPanel = document.getElementById('hint-panel');
+            const hintToggle = document.getElementById('hint-toggle');
+            if (hintPanel) {
+                hintPanel.classList.toggle('show');
+            }
+            if (hintToggle) {
+                hintToggle.classList.toggle('open');
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < totalQuestions - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            showCompletionScreen();
+        }
+
+        function showCompletionScreen() {
+            const quizContent = document.getElementById('quiz-content');
+            const completionScreen = document.getElementById('completion-screen');
+
+            // Calculate stats
+            const answeredQuestions = userAnswers.filter(a => a !== undefined);
+            const correctAnswers = userAnswers.filter(a => a && a.isCorrect).length;
+            const wrongAnswers = userAnswers.filter(a => a && !a.isCorrect).length;
+            const skipped = totalQuestions - answeredQuestions.length;
+            const accuracy = answeredQuestions.length > 0
+                ? Math.round((correctAnswers / answeredQuestions.length) * 100)
+                : 0;
+
+            // Update stats
+            document.getElementById('score-value').textContent = `${correctAnswers}/${totalQuestions}`;
+            document.getElementById('accuracy-value').textContent = `${accuracy}%`;
+            document.getElementById('right-value').textContent = correctAnswers;
+            document.getElementById('wrong-value').textContent = wrongAnswers;
+            document.getElementById('skipped-value').textContent = skipped;
+
+            // Show completion screen
+            quizContent.style.display = 'none';
+            completionScreen.classList.add('show');
+        }
+
+        function reviewQuiz() {
+            isReviewMode = true;
+            currentQuestionIndex = 0;
+            const quizContent = document.getElementById('quiz-content');
+            const completionScreen = document.getElementById('completion-screen');
+
+            quizContent.style.display = 'block';
+            completionScreen.classList.remove('show');
+            renderQuestion();
+        }
+
+        function finishReview() {
+            showCompletionScreen();
+        }
+
+        function retakeQuiz() {
+            isReviewMode = false;
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            const quizContent = document.getElementById('quiz-content');
+            const completionScreen = document.getElementById('completion-screen');
+
+            quizContent.style.display = 'block';
+            completionScreen.classList.remove('show');
+            renderQuestion();
+        }
+
+        // Initialize quiz on page load
+        initQuiz();
+    </script>
+</body>
+</html>
